@@ -86,6 +86,10 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .ax-y{font:600 11px Montserrat;fill:var(--muted);writing-mode:vertical-rl;text-anchor:middle}
 .c-lab3{font:600 12px Montserrat;fill:var(--muted)}.c-bad{fill:#e07a5a;stroke:#fff;stroke-width:3}.c-plan{fill:none;stroke:var(--olive);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
 .c-flat{fill:none;stroke:#e07a5a;stroke-width:4;stroke-dasharray:8 6;stroke-linecap:round}
+.fer{margin:4px 0 8px;font-size:15px;color:var(--ink);font-weight:600}
+.worse{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:1.45;color:var(--body)}
+.worse li{margin:0 0 4px}.worse li::marker{color:#e07a5a}
+.now{margin:6px 0 0;font:600 17px Lora,Georgia,serif;color:#c4603f}
 .legend{display:flex;flex-direction:column;gap:10px;margin:10px 0 14px}
 .legend div{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--ink)}
 .legend i{flex:none;width:22px;height:4px;border-radius:2px;margin-top:9px}
@@ -607,7 +611,16 @@ function renderResult(){
   const ZW = {hair:'выпадение волос', sleep:'проблемы со сном', energy:'усталость', head:'туман в голове', heart:'сердцебиение и одышка', skin:'проблемы с кожей и ногтями'};
   const zoneIdOf = id => (ZONES.find(z=>z.ids.includes(id))||{}).id;
   const worseList = [...new Set([main, ...s].filter(Boolean).map(o=>zoneIdOf(o.id)).filter(Boolean))].slice(0,2).map(z=>ZW[z]);
-  const worse = worseList.length ? join(worseList) : 'усталость и нехватка сил';
+  const WN = {
+    hair:'Волосы будут выпадать сильнее, а восстанавливаться дольше.',
+    sleep:'Сон не станет крепче, и каждое утро будет даваться тяжелее.',
+    energy:'Сил будет всё меньше: сначала к вечеру, потом уже с утра.',
+    head:'Сосредоточиться и запомнить будет всё сложнее.',
+    heart:'Одышка и сердцебиение начнут появляться при всё меньшей нагрузке.',
+    skin:'Кожа и ногти будут становиться суше и ломче.' };
+  const worseNext = [...new Set([main, ...s].filter(Boolean).map(o=>zoneIdOf(o.id)).filter(Boolean))].slice(0,2).map(z=>WN[z]);
+  const ferTxt = {lt10:'меньше 10', '10_20':'от 10 до 20', '20_30':'от 20 до 30'}[a.q2];
+  const ferLine = ferTxt ? `Твой ферритин ${ferTxt}. Ниже 30 это уже железодефицит.` : '';
   const pain = parts.filter(([h])=>h==='Что тебя беспокоит' || h==='С чем ты пришла' || h==='Что уже известно');
   const locked = [
     ['Как определить причину твоего дефицита железа', main ? 'С учётом главного: ' + main.noun.replace(/^то, что /,'') : 'По твоим ответам'],
@@ -628,9 +641,11 @@ function renderResult(){
     <div class="panel"><h3>Как может измениться твоё самочувствие</h3>${chartSVG(a)}
       <div class="legend">
         <div><i class="lp"></i><span><b>С планом:</b> ${esc(whenTxt)}${dream ? ' ' + esc(dream.ph) : ' почувствовать себя лучше'}.</span></div>
-        <div><i class="lf"></i><span><b>Если ничего не менять:</b> вероятнее всего, ${esc(worse)} останутся с тобой, а запасы железа продолжат уходить.</span></div>
+        <div><i class="lf"></i><span><b>Если ничего не делать:</b> на прежнем уровне ты не останешься. С каждым месяцем запасы железа уходят, и становится хуже.</span></div>
       </div>
-      <p class="small2">Мои клиентки, когда находим причину, поднимают ферритин на&nbsp;49&nbsp;единиц за&nbsp;месяц.</p></div>
+      ${ferLine ? `<p class="fer">${ferLine}</p>` : ''}
+      ${worseNext.length ? `<ul class="worse">${worseNext.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      <p class="now">Поэтому действовать нужно сейчас.</p></div>
     <h3>Твой план уже готов</h3>
     <div class="locks">${locked.map(([t,sub])=>`<div class="lock"><div class="lock-h"><span class="lock-i" aria-hidden="true">🔒</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div><div class="blur"><i></i><i></i><i></i></div></div>`).join('')}
       <div class="lock gift"><div class="lock-h"><span class="lock-i" aria-hidden="true">🎁</span><div><b>Специальное предложение для тебя</b><small>Только в Telegram</small></div></div></div></div>
