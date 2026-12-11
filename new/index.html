@@ -101,6 +101,10 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .blur i{display:block;height:9px;border-radius:5px;background:#e4dccd}
 .blur i:nth-child(2){width:85%}.blur i:nth-child(3){width:60%}
 .lock.gift{background:#fbf3df;border-color:#e6cf9a}
+.ways{display:flex;flex-direction:column;gap:10px}
+.way{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.way b{display:block;font:600 18px Lora,Georgia,serif;color:var(--ink);margin-bottom:4px}
+.way p{margin:0;font-size:15px;line-height:1.45;color:var(--body)}
 .cta{background:var(--olive-soft);border-radius:18px;padding:18px 16px;margin:20px 0 4px}
 .cta p{margin:0 0 4px;color:var(--ink)}
 .analyzing{text-align:center}
@@ -597,10 +601,11 @@ function renderResult(){
   const worse = worseList.length ? join(worseList) : 'усталость и нехватка сил';
   const pain = parts.filter(([h])=>h==='Что тебя беспокоит' || h==='С чем ты пришла' || h==='Что уже известно');
   const locked = [
-    ['Что стоит за твоими симптомами', main ? 'Главное: ' + main.noun.replace(/^то, что /,'') : 'По твоим ответам'],
-    [stuck ? 'Почему ферритин не растёт после препаратов' : 'Что именно съедает твоё железо', 'Разбор твоей ситуации'],
+    ['Как определить причину твоего дефицита железа', main ? 'С учётом главного: ' + main.noun.replace(/^то, что /,'') : 'По твоим ответам'],
+    [stuck ? 'Почему ферритин не растёт после препаратов' : 'Что съедает твоё железо', 'Разбор твоей ситуации'],
     ['Твой список анализов', 'Что сдать в первую очередь'],
-    ['План восстановления на\u00a04\u00a0недели', 'Шаг за шагом'],
+    ['Полная расшифровка анализов', 'Как читать каждую цифру'],
+    ['План восстановления железа', 'Шаг за шагом'],
   ];
   $app.innerHTML = `<div class="card res">
     <p class="eyebrow">Твой персональный разбор</p>
@@ -620,7 +625,12 @@ function renderResult(){
     <h3>Твой план уже готов</h3>
     <div class="locks">${locked.map(([t,sub])=>`<div class="lock"><div class="lock-h"><span class="lock-i" aria-hidden="true">🔒</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div><div class="blur"><i></i><i></i><i></i></div></div>`).join('')}
       <div class="lock gift"><div class="lock-h"><span class="lock-i" aria-hidden="true">🎁</span><div><b>Специальное предложение для тебя</b><small>Только в Telegram</small></div></div></div></div>
-    <div class="cta"><p>Весь разбор, список анализов и специальное предложение я пришлю тебе в Telegram.</p>
+    <h3>Пройти этот путь можно двумя способами</h3>
+    <div class="ways">
+      <div class="way"><b>Самостоятельно</b><p>У меня есть готовый интенсив в записи «Дефицит железа», где я всё это разобрала. Смотришь в удобное время и внедряешь сама.</p></div>
+      <div class="way"><b>Вместе со мной</b><p>Личная консультация: я изучаю твои анализы и историю, нахожу причину и составляю план именно для тебя.</p></div>
+    </div>
+    <div class="cta"><p>Твой список анализов, методичку и специальное предложение я пришлю тебе в Telegram.</p>
       <a class="btn" href="${tgLink(false)}" id="tg">Открыть мой план в Telegram</a>
       <a class="btn ghost" href="${tgLink(true)}" id="razbor">Хочу персональный разбор с Анастасией</a></div>
     <button class="btn ghost" id="restart">Пройти заново</button></div>`;
