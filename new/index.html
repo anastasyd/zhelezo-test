@@ -65,14 +65,17 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .gnum b{display:block;font:600 44px/1 Lora,Georgia,serif;color:var(--ink)}
 .gnum span{font-size:13px;color:var(--muted)}
 .gzone{text-align:center;font-size:17px;margin:18px 0 6px}
-.gzone.high b{color:#c4603f}.gzone.mid b{color:#a8772c}.gzone.low b{color:var(--olive-deep)}
+.gzone span{font-weight:700}.gzone.high span{color:#c4603f}.gzone.mid span{color:#a8772c}.gzone.low span{color:var(--olive-deep)}
 .small2{font-size:14px;line-height:1.45;color:var(--muted);margin:8px 0 0}
 .small2 b{color:var(--olive-deep)}
 .bodymap{display:flex;gap:14px;align-items:center}
-.body{width:42%;min-width:120px;max-width:180px;flex:none}
+.body{width:100%;max-width:420px;display:block;margin:6px auto 0}
 .sil{fill:#e2d6c1}
-.zone{fill:#d8cdb9}.zone.lit{fill:#e08a6d}
-.pulse{fill:none;stroke:#e08a6d;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+.zone{fill:#cdbfa6}.zone.lit{fill:#e07a5a;stroke:#fff;stroke-width:6}
+.lead{stroke:#c4603f;stroke-width:3}
+.zl{font:700 42px Montserrat,sans-serif;fill:#9a4a30}
+.lead-in{margin:0 0 4px}
+.pulse{fill:none;stroke:#e07a5a;stroke-width:6;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
 @keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.2);opacity:0}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .chip{font-size:13px;padding:5px 10px;border-radius:20px;background:#efe8db;color:var(--muted)}
@@ -80,7 +83,12 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .chart{width:100%;display:block}
 .grid{stroke:var(--line);stroke-width:1}.ax{font:11px Montserrat;fill:var(--muted);text-anchor:middle}
 .c-area{fill:#6b7c3a;opacity:.12}.c-plan{fill:none;stroke:var(--olive);stroke-width:3.5;stroke-linecap:round}
-.c-flat{fill:none;stroke:#c9bfae;stroke-width:2;stroke-dasharray:5 5}
+.c-flat{fill:none;stroke:#e07a5a;stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round}
+.legend{display:flex;flex-direction:column;gap:10px;margin:10px 0 14px}
+.legend div{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--ink)}
+.legend i{flex:none;width:22px;height:4px;border-radius:2px;margin-top:9px}
+.legend .lp{background:var(--olive)}.legend .lf{background:repeating-linear-gradient(90deg,#e07a5a 0 6px,transparent 6px 10px)}
+.legend b{font-weight:700}
 .c-now{fill:#e08a6d}.c-goal{fill:var(--gold);stroke:#fff;stroke-width:3}
 .c-lab{font:700 12px Montserrat;fill:var(--olive-deep)}.c-lab2{font:11px Montserrat;fill:var(--muted)}
 .locks{display:flex;flex-direction:column;gap:10px}
@@ -512,7 +520,8 @@ function resultText(a){
 
 function tgLink(razbor){ return `https://t.me/${CONFIG.bot}?start=${razbor ? CONFIG.razborStart : CONFIG.startPrefix + (S.branch || 'skip')}`; }
 
-const md = t => t.split(/\n\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('');
+// жирный в тексте не показываем: выделяем только заголовки
+const md = t => t.split(/\n\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x).replace(/\*\*(.+?)\*\*/g,'$1')}</p>`).join('');
 
 // индекс нагрузки симптомов 0–100 (оценка по ответам, не диагноз)
 function ironIndex(a){
@@ -534,25 +543,30 @@ function gaugeSVG(v){
     <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" class="needle"/><circle cx="${cx}" cy="${cy}" r="7" class="hub"/></svg>`;
 }
 
+// точки на фигуре (координаты в пикселях картинки img/body.jpg, 1024×1536); side — с какой стороны подпись
 const ZONES = [
-  { id:'hair',   label:'Волосы',            x:100, y:20,  ids:['hair','split'] },
-  { id:'head',   label:'Голова и память',    x:100, y:52,  ids:['focus','memory','dizzy'] },
-  { id:'sleep',  label:'Сон',               x:142, y:40,  ids:['hard_wake','insomnia','night_wake'] },
-  { id:'heart',  label:'Сердце и дыхание',   x:86,  y:122, ids:['heart','breath'] },
-  { id:'energy', label:'Энергия',           x:104, y:162, ids:['tired_fast','no_evening','sleepy_lunch','sport','chores','workday','wake_tired'] },
-  { id:'skin',   label:'Кожа и ногти',      x:154, y:178, ids:['nails','cheilitis','circles','dry_skin','wrinkles','pigment','bruises'] },
+  { id:'head',   label:['Голова','и память'], x:512, y:135, side:'r', ly:120, ids:['focus','memory','dizzy'] },
+  { id:'sleep',  label:['Сон'],               x:468, y:200, side:'l', ly:170, ids:['hard_wake','insomnia','night_wake'] },
+  { id:'hair',   label:['Волосы'],            x:392, y:340, side:'l', ly:340, ids:['hair','split'] },
+  { id:'heart',  label:['Сердце,','дыхание'], x:566, y:440, side:'r', ly:430, ids:['heart','breath'] },
+  { id:'energy', label:['Энергия'],           x:512, y:640, side:'l', ly:620, ids:['tired_fast','no_evening','sleepy_lunch','sport','chores','workday','wake_tired'] },
+  { id:'skin',   label:['Кожа','и ногти'],    x:724, y:830, side:'r', ly:900, ids:['nails','cheilitis','circles','dry_skin','wrinkles','pigment','bruises'] },
 ];
 function bodySVG(a){
   const s = symptoms(a).map(o=>o.id);
   const on = ZONES.filter(z=>z.ids.some(id=>s.includes(id)));
-  const svg = `<svg viewBox="0 0 200 250" class="body" aria-hidden="true">
-    <circle cx="100" cy="46" r="30" class="sil"/><rect x="90" y="72" width="20" height="16" rx="6" class="sil"/>
-    <path class="sil" d="M58 96 Q100 80 142 96 L150 190 Q100 204 50 190 Z"/>
-    <path class="sil" d="M58 100 Q40 140 46 186 L58 186 Q56 148 68 116 Z"/><path class="sil" d="M142 100 Q160 140 154 186 L142 186 Q144 148 132 116 Z"/>
-    <rect x="66" y="196" width="26" height="50" rx="12" class="sil"/><rect x="108" y="196" width="26" height="50" rx="12" class="sil"/>
-    ${ZONES.map(z=>{ const lit = on.includes(z); return `<circle cx="${z.x}" cy="${z.y}" r="${lit?11:6}" class="${lit?'zone lit':'zone'}"/>${lit?`<circle cx="${z.x}" cy="${z.y}" r="11" class="pulse"/>`:''}`; }).join('')}</svg>`;
-  const chips = ZONES.map(z=>`<span class="chip ${on.includes(z)?'lit':''}">${z.label}</span>`).join('');
-  return { svg, chips, count: on.length };
+  const img = (CONFIG.images.welcome || '').replace('nastya.jpg','body.jpg');
+  const svg = `<svg viewBox="0 0 1024 1536" class="body" role="img" aria-label="Карта симптомов">
+    <image href="${img}" x="0" y="0" width="1024" height="1536"/>
+    ${ZONES.map(z=>{
+      const lit = on.includes(z);
+      if (!lit) return `<circle cx="${z.x}" cy="${z.y}" r="14" class="zone"/>`;
+      const lx = z.side==='l' ? 250 : 764, tx = z.side==='l' ? 236 : 776, anchor = z.side==='l' ? 'end' : 'start';
+      return `<line x1="${z.x}" y1="${z.y}" x2="${lx}" y2="${z.ly}" class="lead"/>
+        <circle cx="${z.x}" cy="${z.y}" r="30" class="zone lit"/><circle cx="${z.x}" cy="${z.y}" r="30" class="pulse"/>
+        <text x="${tx}" y="${z.ly + 6 - (z.label.length-1)*30}" text-anchor="${anchor}" class="zl">${z.label.map((t,i)=>`<tspan x="${tx}" dy="${i?60:0}">${t}</tspan>`).join('')}</text>`;
+    }).join('')}</svg>`;
+  return { svg, count: on.length };
 }
 
 function chartSVG(a){
@@ -565,10 +579,9 @@ function chartSVG(a){
   const when = qById('qwhen').options.find(o=>o.id===a.qwhen);
   return `<svg viewBox="0 0 ${W} ${H}" class="chart" aria-hidden="true">
     ${[0,2,4,6,8].map(w=>`<line x1="${X(w)}" y1="${Y(0)}" x2="${X(w)}" y2="${Y(95)}" class="grid"/><text x="${X(w)}" y="${H-6}" class="ax">${w?w+' нед':'сейчас'}</text>`).join('')}
-    <path d="${area}" class="c-area"/><path d="${line([[0,22],[8,18]])}" class="c-flat"/><path d="${line(plan)}" class="c-plan"/>
+    <path d="${area}" class="c-area"/><path d="${line([[0,22],[2,20],[4,17],[6,14],[8,11]])}" class="c-flat"/><path d="${line(plan)}" class="c-plan"/>
     <circle cx="${X(0)}" cy="${Y(22)}" r="5" class="c-now"/><circle cx="${X(goal[0])}" cy="${Y(goal[1])}" r="7" class="c-goal"/>
-    <text x="${Math.min(X(goal[0]), W-60)}" y="${Y(goal[1])-14}" class="c-lab">${esc(when ? when.ph : 'цель')}</text>
-    <text x="${X(8)-2}" y="${Y(18)+16}" class="c-lab2" text-anchor="end">если ничего не менять</text></svg>`;
+    <text x="${Math.min(X(goal[0]), W-60)}" y="${Y(goal[1])-14}" class="c-lab">${esc(when ? when.ph : 'цель')}</text></svg>`;
 }
 
 function renderResult(){
@@ -577,6 +590,11 @@ function renderResult(){
   const dream = qById('q0').options.find(o=>o.id===a.q0);
   const s = symptoms(a), main = s.find(o=>o.id===mainComplaint(a));
   const stuck = ['flat','up_down'].includes(a.q13) || ['same','temp','worse'].includes(a.q12);
+  const whenTxt = {asap:'как можно скорее', month:'через месяц', summer:'к лету', event:'к важному событию', nohurry:'в своём темпе'}[a.qwhen] || 'со временем';
+  const ZW = {hair:'выпадение волос', sleep:'проблемы со сном', energy:'усталость', head:'туман в голове', heart:'сердцебиение и одышка', skin:'проблемы с кожей и ногтями'};
+  const zoneIdOf = id => (ZONES.find(z=>z.ids.includes(id))||{}).id;
+  const worseList = [...new Set([main, ...s].filter(Boolean).map(o=>zoneIdOf(o.id)).filter(Boolean))].slice(0,2).map(z=>ZW[z]);
+  const worse = worseList.length ? join(worseList) : 'усталость и нехватка сил';
   const pain = parts.filter(([h])=>h==='Что тебя беспокоит' || h==='С чем ты пришла' || h==='Что уже известно');
   const locked = [
     ['Что стоит за твоими симптомами', main ? 'Главное: ' + main.noun.replace(/^то, что /,'') : 'По твоим ответам'],
@@ -589,16 +607,20 @@ function renderResult(){
     <h1>Вот что показали твои ответы</h1>
     <div class="panel"><h3>Индекс симптомов железодефицита</h3>
       <div class="gwrap">${gaugeSVG(v)}<div class="gnum ${zcls}"><b>${v}</b><span>из 100</span></div></div>
-      <p class="gzone ${zcls}">Нагрузка симптомов: <b>${zone}</b></p>
+      <p class="gzone ${zcls}">Нагрузка симптомов: <span>${zone}</span></p>
       <p class="small2">Оценка по твоим ответам: симптомы, их длительность, ферритин, история приёма железа. Это не диагноз.</p></div>
-    ${body.count ? `<div class="panel"><h3>Где дефицит уже даёт о себе знать</h3><div class="bodymap">${body.svg}<div class="chips">${body.chips}</div></div></div>` : ''}
+    ${body.count ? `<div class="panel"><h3>Твоя карта симптомов</h3><p class="small2 lead-in">Вот где твой организм уже подаёт сигналы. Отмечено по твоим ответам.</p>${body.svg}</div>` : ''}
     ${pain.map(([h,p])=>`<h3>${h}</h3>${md(p)}`).join('')}
     <div class="panel"><h3>Как может измениться твоё самочувствие</h3>${chartSVG(a)}
-      <p class="small2">${dream ? `Твоя цель: <b>${esc(dream.ph)}</b>. ` : ''}Так обычно идёт восстановление, когда причина найдена. Мои клиентки поднимают ферритин на&nbsp;49&nbsp;единиц за&nbsp;месяц.</p></div>
+      <div class="legend">
+        <div><i class="lp"></i><span><b>С планом:</b> ${esc(whenTxt)}${dream ? ' ' + esc(dream.ph) : ' почувствовать себя лучше'}.</span></div>
+        <div><i class="lf"></i><span><b>Если ничего не менять:</b> вероятнее всего, ${esc(worse)} останутся с тобой, а запасы железа продолжат уходить.</span></div>
+      </div>
+      <p class="small2">Мои клиентки, когда находим причину, поднимают ферритин на&nbsp;49&nbsp;единиц за&nbsp;месяц.</p></div>
     <h3>Твой план уже готов</h3>
     <div class="locks">${locked.map(([t,sub])=>`<div class="lock"><div class="lock-h"><span class="lock-i" aria-hidden="true">🔒</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div><div class="blur"><i></i><i></i><i></i></div></div>`).join('')}
       <div class="lock gift"><div class="lock-h"><span class="lock-i" aria-hidden="true">🎁</span><div><b>Специальное предложение для тебя</b><small>Только в Telegram</small></div></div></div></div>
-    <div class="cta"><p><b>Весь разбор, список анализов и специальное предложение</b> я пришлю тебе в Telegram.</p>
+    <div class="cta"><p>Весь разбор, список анализов и специальное предложение я пришлю тебе в Telegram.</p>
       <a class="btn" href="${tgLink(false)}" id="tg">Открыть мой план в Telegram</a>
       <a class="btn ghost" href="${tgLink(true)}" id="razbor">Хочу персональный разбор с Анастасией</a></div>
     <button class="btn ghost" id="restart">Пройти заново</button></div>`;
