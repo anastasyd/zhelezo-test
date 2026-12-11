@@ -125,6 +125,26 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .way{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
 .way b{display:block;font:600 18px Lora,Georgia,serif;color:var(--ink);margin-bottom:4px}
 .way p{margin:0;font-size:15px;line-height:1.45;color:var(--body)}
+.offer-h{font-size:14px;margin:28px 0 18px}
+.offers{display:flex;flex-direction:column;gap:14px}
+.offer{position:relative;border:2px solid var(--line);border-radius:18px;padding:18px 16px 16px;background:#fff}
+.offer.hot{border-color:var(--olive);box-shadow:0 8px 24px rgba(77,90,41,.14);padding-top:26px}
+.badge{position:absolute;top:-12px;left:16px;background:var(--olive);color:#fff;font:700 12px Montserrat;letter-spacing:.03em;padding:5px 12px;border-radius:20px}
+.o-kind{margin:0 0 2px;font:700 12px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.o-name{display:block;font:600 20px/1.25 Lora,Georgia,serif;color:var(--ink);margin-bottom:10px}
+.offer ul{margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.45;color:var(--body)}
+.offer li{margin-bottom:5px}.offer li::marker{color:var(--olive)}
+.price{margin:0;display:flex;align-items:baseline;gap:10px}
+.price s{color:var(--muted);font-size:17px}
+.price b{font:600 32px Lora,Georgia,serif;color:var(--ink)}
+.offer.hot .price b{color:var(--olive-deep)}
+.offer .o-note{margin:4px 0 0;font-size:13px;color:#c4603f;font-weight:600}
+.offer .btn{margin-top:14px}
+.proof{text-align:center;font-size:14px;color:var(--muted);margin:14px 4px 0}
+.free{margin:18px 0 4px;padding:16px;border-radius:16px;background:var(--olive-soft)}
+.free b{font:600 17px Lora,Georgia,serif;color:var(--ink)}
+.free p{margin:4px 0 0;font-size:15px;color:var(--body)}
+.free .btn{margin-top:12px}
 .cta{background:var(--olive-soft);border-radius:18px;padding:18px 16px;margin:20px 0 4px}
 .cta p{margin:0 0 4px;color:var(--ink)}
 .analyzing{text-align:center}
@@ -156,7 +176,9 @@ const CONFIG = {
   bot: 'Anastasy_diet_bot',              // бот, куда уходит человек за материалами
   startPrefix: 'test_',                  // t.me/<bot>?start=test_<ветка>
   endpoint: '/test/api/answers',         // приёмник ответов на сервере (делает Дмитрий)
-  consultUrl: '',                        // ссылка на запись на консультацию (пусто = кнопка скрыта)
+  consultUrl: 'https://anastasydiet.kassa.bizon365.ru/buy/konsultaciya-zhelezodeficit', // оплата консультации 5 000 ₽
+  intensiveUrl: 'https://anastasydiet.kassa.bizon365.ru/buy/intensiv-zhelezodeficit0', // интенсив по спеццене 1 000 ₽
+  intensivePrice: '1\u00a0000\u00a0₽', intensiveOld: '2\u00a0990\u00a0₽', consultPrice: '5\u00a0000\u00a0₽',
   privacyUrl: '../privacy.html',            // политика конфиденциальности
   razborStart: 'test_razbor',            // кнопка «Хочу персональный разбор»
   askHelicobacter: false,                // вопрос №14 после результата
@@ -696,18 +718,44 @@ function renderResult(){
       <p class="now">Поэтому действовать нужно сейчас.</p></div>
     <h3>Твой план уже готов</h3>
     <div class="locks">${locked.map(([t,sub])=>`<div class="lock"><div class="lock-h"><span class="lock-i" aria-hidden="true">🔒</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div><div class="blur"><i></i><i></i><i></i></div></div>`).join('')}
-      <div class="lock gift"><div class="lock-h"><span class="lock-i" aria-hidden="true">🎁</span><div><b>Специальное предложение для тебя</b><small>Только в Telegram</small></div></div></div></div>
-    <h3>Пройти этот путь можно двумя способами</h3>
-    <div class="ways">
-      <div class="way"><b>Самостоятельно</b><p>У меня есть готовый интенсив в записи «Дефицит железа», где я всё это разобрала. Смотришь в удобное время и внедряешь сама.</p></div>
-      <div class="way"><b>Вместе со мной</b><p>Личная консультация: я изучаю твои анализы и историю, нахожу причину и составляю план именно для тебя.</p></div>
+      </div>
+    <h3 class="offer-h">Выбери, как ты пройдёшь этот путь</h3>
+    <div class="offers">
+      <div class="offer hot">
+        <span class="badge">Специальная цена после теста</span>
+        <p class="o-kind">Самостоятельно</p>
+        <b class="o-name">Интенсив «Дефицит железа» в записи</b>
+        <ul>
+          <li>Как определить причину твоего дефицита железа</li>
+          <li>${stuck ? 'Почему ферритин не растёт после препаратов' : 'Что съедает твоё железо'}</li>
+          <li>Какие анализы сдать и полная расшифровка</li>
+          <li>План восстановления железа: все мои схемы</li>
+          <li>2 урока, смотришь когда удобно, доступ навсегда</li>
+        </ul>
+        <p class="price"><s>${CONFIG.intensiveOld}</s> <b>${CONFIG.intensivePrice}</b></p>
+        <a class="btn" href="${CONFIG.intensiveUrl}" target="_blank" rel="noopener" id="buyInt">Забрать интенсив за ${CONFIG.intensivePrice}</a>
+      </div>
+      <div class="offer">
+        <p class="o-kind">Вместе со мной</p>
+        <b class="o-name">Личная консультация с Анастасией</b>
+        <ul>
+          <li>60 минут в Zoom</li>
+          <li>До встречи изучаю твои анализы и историю</li>
+          <li>Нахожу причину именно твоего дефицита</li>
+          <li>Персональный список анализов и план действий</li>
+        </ul>
+        <p class="price"><b>${CONFIG.consultPrice}</b></p>
+        <p class="o-note">График плотный, мест немного</p>
+        <a class="btn gold" href="${CONFIG.consultUrl}" target="_blank" rel="noopener" id="buyCons">Записаться на консультацию</a>
+      </div>
     </div>
-    <div class="cta"><p>Твой список анализов, методичку и специальное предложение я пришлю тебе в Telegram.</p>
-      <a class="btn" href="${tgLink(false)}" id="tg">Открыть мой план в Telegram</a>
-      <a class="btn ghost" href="${tgLink(true)}" id="razbor">Хочу персональный разбор с Анастасией</a></div>
+    <p class="proof">Мои клиентки, когда находим причину, поднимают ферритин на&nbsp;49&nbsp;единиц за&nbsp;месяц.</p>
+    <div class="free"><b>Бесплатно для тебя</b><p>Список анализов и методичка по железу ждут тебя в Telegram.</p>
+      <a class="btn ghost" href="${tgLink(false)}" id="tg">Забрать в Telegram</a></div>
     <button class="btn ghost" id="restart">Пройти заново</button></div>`;
   document.getElementById('tg').onclick = () => send('click_tg');
-  document.getElementById('razbor').onclick = () => send('click_razbor');
+  document.getElementById('buyInt').onclick = () => send('click_buy_intensive');
+  document.getElementById('buyCons').onclick = () => send('click_buy_consult');
   document.getElementById('restart').onclick = () => { S = fresh(); save(); render(); };
 }
 
