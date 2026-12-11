@@ -48,7 +48,7 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .consent input{width:22px;height:22px;accent-color:var(--olive);flex:none;margin-top:1px}
 .consent a{color:var(--olive-deep)}
 .res p{margin:0 0 12px;color:var(--ink)}
-.res b{color:var(--olive-deep)}
+.res b,.card p b{color:var(--olive-deep)}
 .res h3{font:700 13px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px}
 .note{font-size:14px;color:var(--muted);margin-top:18px}
 .small{font-size:14px;color:var(--muted);text-align:center;margin-top:14px}
@@ -78,7 +78,7 @@ const PLACEHOLDER = { welcome:'👋', q1:'🧪', q2:'📋', q3:'📅', q4:'⏰',
 
 const TEXT = {
   welcomeTitle: 'Привет! На связи нутрициолог Анастасия Доценко',
-  welcome: '<p>Этот тест поможет понять, что с тобой происходит прямо сейчас. Мы соберём твои симптомы, и я помогу в них разобраться: подготовлю для тебя список анализов и материалы, с которых можно начать.</p><p>Я работаю с темой дефицита железа 6 лет, и мои клиентки поднимают ферритин на 49 единиц за один месяц.</p><p>Давай приступать к тесту!</p>',
+  welcome: '<p>Этот тест поможет понять, <b>что с тобой происходит прямо сейчас</b>.</p><p>Мы соберём твои симптомы, и я помогу в них разобраться: подготовлю для тебя <b>список анализов и материалы</b>, с которых можно начать.</p><p>Я работаю с темой дефицита железа <b>6&nbsp;лет</b>, и мои клиентки <b>поднимают ферритин на&nbsp;49&nbsp;единиц за&nbsp;один месяц</b>.</p><p>Давай приступать к тесту!</p>',
   start: 'Начать тест',
   skip: 'Сразу забрать методичку',
   multi: 'Можно выбрать несколько вариантов',
