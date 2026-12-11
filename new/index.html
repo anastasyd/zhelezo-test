@@ -80,10 +80,12 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .chip{font-size:13px;padding:5px 10px;border-radius:20px;background:#efe8db;color:var(--muted)}
 .chip.lit{background:#f6d9cf;color:#9a4a30;font-weight:600}
-.chart{width:100%;display:block}
+.chart{width:calc(100% + 16px);margin:4px -8px 0;display:block}
 .grid{stroke:var(--line);stroke-width:1}.ax{font:11px Montserrat;fill:var(--muted);text-anchor:middle}
-.c-area{fill:#6b7c3a;opacity:.12}.c-plan{fill:none;stroke:var(--olive);stroke-width:3.5;stroke-linecap:round}
-.c-flat{fill:none;stroke:#e07a5a;stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round}
+.c-area{fill:#6b7c3a;opacity:.13}.c-area-d{fill:#e07a5a;opacity:.12}
+.ax-y{font:600 11px Montserrat;fill:var(--muted);writing-mode:vertical-rl;text-anchor:middle}
+.c-lab3{font:600 12px Montserrat;fill:var(--muted)}.c-bad{fill:#e07a5a;stroke:#fff;stroke-width:3}.c-plan{fill:none;stroke:var(--olive);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.c-flat{fill:none;stroke:#e07a5a;stroke-width:4;stroke-dasharray:8 6;stroke-linecap:round}
 .legend{display:flex;flex-direction:column;gap:10px;margin:10px 0 14px}
 .legend div{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--ink)}
 .legend i{flex:none;width:22px;height:4px;border-radius:2px;margin-top:9px}
@@ -549,18 +551,18 @@ function gaugeSVG(v){
 
 // точки на фигуре (координаты в пикселях картинки img/body.jpg, 1024×1536); side — с какой стороны подпись
 const ZONES = [
-  { id:'head',   label:['Голова','и память'], x:512, y:135, side:'r', ly:120, ids:['focus','memory','dizzy'] },
+  { id:'head',   label:['Концентрация','и память'], x:512, y:135, side:'r', ly:120, ids:['focus','memory','dizzy'] },
   { id:'sleep',  label:['Сон'],               x:468, y:200, side:'l', ly:170, ids:['hard_wake','insomnia','night_wake'] },
   { id:'hair',   label:['Волосы'],            x:392, y:340, side:'l', ly:340, ids:['hair','split'] },
   { id:'heart',  label:['Сердце,','дыхание'], x:566, y:440, side:'r', ly:430, ids:['heart','breath'] },
-  { id:'energy', label:['Энергия'],           x:512, y:640, side:'l', ly:620, ids:['tired_fast','no_evening','sleepy_lunch','sport','chores','workday','wake_tired'] },
+  { id:'energy', label:['Энергия','и силы'],   x:452, y:1060, side:'l', ly:1060, ids:['tired_fast','no_evening','sleepy_lunch','sport','chores','workday','wake_tired'] },
   { id:'skin',   label:['Кожа','и ногти'],    x:724, y:830, side:'r', ly:900, ids:['nails','cheilitis','circles','dry_skin','wrinkles','pigment','bruises'] },
 ];
 function bodySVG(a){
   const s = symptoms(a).map(o=>o.id);
   const on = ZONES.filter(z=>z.ids.some(id=>s.includes(id)));
   const img = (CONFIG.images.welcome || '').replace('nastya.jpg','body.jpg');
-  const svg = `<svg viewBox="0 0 1024 1536" class="body" role="img" aria-label="Карта симптомов">
+  const svg = `<svg viewBox="-90 0 1204 1536" class="body" role="img" aria-label="Карта симптомов">
     <image href="${img}" x="0" y="0" width="1024" height="1536"/>
     ${ZONES.map(z=>{
       const lit = on.includes(z);
@@ -575,17 +577,24 @@ function bodySVG(a){
 
 function chartSVG(a){
   const wk = {asap:4, month:4, summer:8, event:6, nohurry:8}[a.qwhen] || 6;
-  const W=320, H=170, X = w => 34 + w/8*(W-50), Y = v => 140 - v*1.1;
-  const plan = [[0,22],[1,26],[2,38],[3,52],[4,64],[5,72],[6,78],[7,82],[8,85]];
+  // шкала самочувствия 0–100; старт посередине, чтобы было видно и рост, и падение
+  const W=320, H=260, top=24, bot=H-30, X = w => 40 + w/8*(W-58), Y = v => bot - v/100*(bot-top);
+  const plan = [[0,42],[1,46],[2,56],[3,67],[4,76],[5,83],[6,88],[7,91],[8,93]];
+  const down = [[0,42],[1,39],[2,35],[3,30],[4,25],[5,20],[6,15],[7,11],[8,7]];
   const line = pts => pts.map(([w,v],i)=>`${i?'L':'M'}${X(w).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
-  const area = line(plan) + ` L${X(8)} ${Y(0)} L${X(0)} ${Y(0)} Z`;
+  const area = line(plan) + ` L${X(8)} ${Y(42)} L${X(0)} ${Y(42)} Z`;
+  const areaD = line(down) + ` L${X(8)} ${Y(42)} L${X(0)} ${Y(42)} Z`;
   const goal = plan.find(([w])=>w===wk) || plan[plan.length-1];
   const when = qById('qwhen').options.find(o=>o.id===a.qwhen);
   return `<svg viewBox="0 0 ${W} ${H}" class="chart" aria-hidden="true">
-    ${[0,2,4,6,8].map(w=>`<line x1="${X(w)}" y1="${Y(0)}" x2="${X(w)}" y2="${Y(95)}" class="grid"/><text x="${X(w)}" y="${H-6}" class="ax">${w?w+' нед':'сейчас'}</text>`).join('')}
-    <path d="${area}" class="c-area"/><path d="${line([[0,22],[2,20],[4,17],[6,14],[8,11]])}" class="c-flat"/><path d="${line(plan)}" class="c-plan"/>
-    <circle cx="${X(0)}" cy="${Y(22)}" r="5" class="c-now"/><circle cx="${X(goal[0])}" cy="${Y(goal[1])}" r="7" class="c-goal"/>
-    <text x="${Math.min(X(goal[0]), W-60)}" y="${Y(goal[1])-14}" class="c-lab">${esc(when ? when.ph : 'цель')}</text></svg>`;
+    ${[0,2,4,6,8].map(w=>`<line x1="${X(w)}" y1="${Y(0)}" x2="${X(w)}" y2="${Y(100)}" class="grid"/><text x="${X(w)}" y="${H-8}" class="ax">${w?w+' нед':'сейчас'}</text>`).join('')}
+    <text x="12" y="${Y(92)}" class="ax-y">лучше</text><text x="12" y="${Y(4)}" class="ax-y">хуже</text>
+    <path d="${area}" class="c-area"/><path d="${areaD}" class="c-area-d"/>
+    <path d="${line(down)}" class="c-flat"/><path d="${line(plan)}" class="c-plan"/>
+    <circle cx="${X(0)}" cy="${Y(42)}" r="7" class="c-now"/>
+    <circle cx="${X(goal[0])}" cy="${Y(goal[1])}" r="9" class="c-goal"/>
+    <text x="${Math.min(X(goal[0]), W-64)}" y="${Y(goal[1])-16}" class="c-lab">${esc(when ? when.ph : 'цель')}</text>
+    <circle cx="${X(8)}" cy="${Y(7)}" r="7" class="c-bad"/></svg>`;
 }
 
 function renderResult(){
