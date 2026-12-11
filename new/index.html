@@ -126,6 +126,12 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .way b{display:block;font:600 18px Lora,Georgia,serif;color:var(--ink);margin-bottom:4px}
 .way p{margin:0;font-size:15px;line-height:1.45;color:var(--body)}
 .offer-h{font-size:14px;margin:28px 0 18px}
+.ready{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:16px;border-radius:16px;background:#f9e1d6;border:2px solid #e9a68c}
+.ready span{font-size:28px}
+.ready b{display:block;font:600 19px Lora,Georgia,serif;color:#8c3d24}
+.ready p{margin:2px 0 0;font-size:15px;color:#8c4128}
+.timer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 14px;border-radius:12px;background:#f9e1d6;color:#8c3d24;font-size:14px;font-weight:600}
+.timer b{font:700 22px Montserrat;font-variant-numeric:tabular-nums;color:#c4603f}
 .offers{display:flex;flex-direction:column;gap:14px}
 .offer{position:relative;border:2px solid var(--line);border-radius:18px;padding:18px 16px 16px;background:#fff}
 .offer.hot{border-color:var(--olive);box-shadow:0 8px 24px rgba(77,90,41,.14);padding-top:26px}
@@ -178,6 +184,8 @@ const CONFIG = {
   endpoint: '/test/api/answers',         // приёмник ответов на сервере (делает Дмитрий)
   consultUrl: 'https://anastasydiet.kassa.bizon365.ru/buy/konsultaciya-zhelezodeficit', // оплата консультации 5 000 ₽
   intensiveUrl: 'https://anastasydiet.kassa.bizon365.ru/buy/intensiv-zhelezodeficit0', // интенсив по спеццене 1 000 ₽
+  consultSeats: 5,            // «Осталось N мест» на консультацию
+  offerMinutes: 15,           // таймер спеццены на интенсив, минут с момента показа итога
   intensivePrice: '1\u00a0000\u00a0₽', intensiveOld: '2\u00a0990\u00a0₽', consultPrice: '5\u00a0000\u00a0₽',
   privacyUrl: '../privacy.html',            // политика конфиденциальности
   razborStart: 'test_razbor',            // кнопка «Хочу персональный разбор»
@@ -719,7 +727,8 @@ function renderResult(){
     <h3>Твой план уже готов</h3>
     <div class="locks">${locked.map(([t,sub])=>`<div class="lock"><div class="lock-h"><span class="lock-i" aria-hidden="true">🔒</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div><div class="blur"><i></i><i></i><i></i></div></div>`).join('')}
       </div>
-    <h3 class="offer-h">Выбери, как ты пройдёшь этот путь</h3>
+    <div class="ready"><span aria-hidden="true">🎁</span><div><b>Твой персональный план готов</b><p>Выбери, как ты хочешь его забрать</p></div></div>
+    <h3 class="offer-h">Как ты хочешь забрать свой план?</h3>
     <div class="offers">
       <div class="offer hot">
         <span class="badge">Специальная цена после теста</span>
@@ -733,6 +742,7 @@ function renderResult(){
           <li>2 урока, смотришь когда удобно, доступ навсегда</li>
         </ul>
         <p class="price"><s>${CONFIG.intensiveOld}</s> <b>${CONFIG.intensivePrice}</b></p>
+        <div class="timer"><span>До изменения цены</span><b id="tmr">15:00</b></div>
         <a class="btn" href="${CONFIG.intensiveUrl}" target="_blank" rel="noopener" id="buyInt">Забрать интенсив за ${CONFIG.intensivePrice}</a>
       </div>
       <div class="offer">
@@ -745,7 +755,7 @@ function renderResult(){
           <li>Персональный список анализов и план действий</li>
         </ul>
         <p class="price"><b>${CONFIG.consultPrice}</b></p>
-        <p class="o-note">График плотный, мест немного</p>
+        <p class="o-note">Осталось ${CONFIG.consultSeats} мест: график плотный</p>
         <a class="btn gold" href="${CONFIG.consultUrl}" target="_blank" rel="noopener" id="buyCons">Записаться на консультацию</a>
       </div>
     </div>
@@ -755,8 +765,15 @@ function renderResult(){
     <button class="btn ghost" id="restart">Пройти заново</button></div>`;
   document.getElementById('tg').onclick = () => send('click_tg');
   document.getElementById('buyInt').onclick = () => send('click_buy_intensive');
+  if (!S.offerAt) { S.offerAt = Date.now(); save(); }
+  const tmr = document.getElementById('tmr'), end = S.offerAt + CONFIG.offerMinutes*60000;
+  clearInterval(window._tmr);
+  const tick = () => { const left = Math.max(0, end - Date.now()), m = Math.floor(left/60000), sec = Math.floor(left/1000)%60;
+    tmr.textContent = String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+    if (!left) { tmr.parentNode.classList.add('over'); tmr.previousElementSibling.textContent = 'Спеццена заканчивается, успей забрать'; clearInterval(window._tmr); } };
+  tick(); window._tmr = setInterval(tick, 1000);
   document.getElementById('buyCons').onclick = () => send('click_buy_consult');
-  document.getElementById('restart').onclick = () => { S = fresh(); save(); render(); };
+  document.getElementById('restart').onclick = () => { clearInterval(window._tmr); S = fresh(); save(); render(); };
 }
 
 function renderSkipped(){
