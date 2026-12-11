@@ -108,7 +108,9 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .legend .lp{background:var(--olive)}.legend .lf{background:repeating-linear-gradient(90deg,#e07a5a 0 6px,transparent 6px 10px)}
 .legend b{font-weight:700}
 .c-now{fill:#e08a6d}.c-goal{fill:var(--gold);stroke:#fff;stroke-width:3}
-.c-lab{font:700 12px Montserrat;fill:var(--olive-deep)}.c-lab2{font:11px Montserrat;fill:var(--muted)}
+.c-lab{font:700 13px Montserrat;fill:var(--olive-deep)}
+.c-lab-bad{font:700 12px Montserrat;fill:#c4603f}
+.halo{paint-order:stroke;stroke:#fbf7ef;stroke-width:5px;stroke-linejoin:round}.c-lab2{font:11px Montserrat;fill:var(--muted)}
 .locks{display:flex;flex-direction:column;gap:10px}
 .lock{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
 .lock-h{display:flex;gap:12px;align-items:center}
@@ -609,7 +611,8 @@ function chartSVG(a){
     <path d="${line(down)}" class="c-flat"/><path d="${line(plan)}" class="c-plan"/>
     <circle cx="${X(0)}" cy="${Y(42)}" r="7" class="c-now"/>
     <circle cx="${X(goal[0])}" cy="${Y(goal[1])}" r="9" class="c-goal"/>
-    <text x="${Math.min(X(goal[0]), W-64)}" y="${Y(goal[1])-16}" class="c-lab">${esc(when ? when.ph : 'цель')}</text>
+    <text x="${X(goal[0])-12}" y="${Y(goal[1])-12}" text-anchor="end" class="c-lab halo">${esc(when ? when.ph : 'цель')}</text>
+    <text x="${X(2.4)}" y="${Y(25)+26}" text-anchor="middle" class="c-lab-bad halo">если ничего не делать</text>
     <circle cx="${X(8)}" cy="${Y(7)}" r="7" class="c-bad"/></svg>`;
 }
 
@@ -633,7 +636,7 @@ function factsHTML(a){
   const when = {this_month:'в этом месяце', '1_3m':'1–3 месяца назад', '3_6m':'3–6 месяцев назад', gt6m:'больше полугода назад'}[a.q3];
   rows.push(['Анализы', tests ? tests + (when ? ', ' + when : '') : 'Пока не сдавала', '']);
   const fer = {lt10:'меньше 10', '10_20':'10–20', '20_30':'20–30', '30_50':'30–50', '50plus':'50 и выше'}[a.q2];
-  if (fer) rows.push(['Ферритин', fer, ['lt10','10_20','20_30'].includes(a.q2) ? '!Ферритин ниже 30 — это уже железодефицит' : '']);
+  if (fer) rows.push(['Ферритин', fer, a.q2==='lt10' ? '!Ферритин ниже 10 — это состояние перед анемией. Ты в одном шаге от анемии и гипоксии' : ['10_20','20_30'].includes(a.q2) ? '!Ферритин ниже 30 — это уже железодефицит' : '']);
   if (a.q11==='yes') {
     const types = (a.q11b||[]).filter(x=>x!=='nothing').map(id=>qById('q11b').options.find(o=>o.id===id).ph);
     const dyn = {up:'показатели выросли', flat:'показатели почти не изменились', up_down:'выросли и снова упали', forgot:'результат не помнишь', not_retested:'не пересдавала'}[a.q13];
@@ -658,8 +661,8 @@ function renderResult(){
   const worseList = [...new Set([main, ...s].filter(Boolean).map(o=>zoneIdOf(o.id)).filter(Boolean))].slice(0,2).map(z=>ZW[z]);
   const WN = {
     hair:'Волосы будут выпадать сильнее, а восстанавливаться дольше.',
-    sleep:'Сон не станет крепче, и каждое утро будет даваться тяжелее.',
-    energy:'Сил будет всё меньше: сначала к вечеру, потом уже с утра.',
+    sleep:'Сон станет ещё хуже, и просыпаться по утрам будет всё сложнее.',
+    energy:'Сил будет ещё меньше: сначала их не будет хватать к вечеру, а потом уже с утра.',
     head:'Сосредоточиться и запомнить будет всё сложнее.',
     heart:'Одышка и сердцебиение начнут появляться при всё меньшей нагрузке.',
     skin:'Кожа и ногти будут становиться суше и ломче.' };
