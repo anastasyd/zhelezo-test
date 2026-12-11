@@ -760,10 +760,7 @@ function renderResult(){
       </div>
     </div>
     <p class="proof">Мои клиентки, когда находим причину, поднимают ферритин на&nbsp;49&nbsp;единиц за&nbsp;месяц.</p>
-    <div class="free"><b>Бесплатно для тебя</b><p>Список анализов и методичка по железу ждут тебя в Telegram.</p>
-      <a class="btn ghost" href="${tgLink(false)}" id="tg">Забрать в Telegram</a></div>
     <button class="btn ghost" id="restart">Пройти заново</button></div>`;
-  document.getElementById('tg').onclick = () => send('click_tg');
   document.getElementById('buyInt').onclick = () => send('click_buy_intensive');
   if (!S.offerAt) { S.offerAt = Date.now(); save(); }
   const tmr = document.getElementById('tmr'), end = S.offerAt + CONFIG.offerMinutes*60000;
