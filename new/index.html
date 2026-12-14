@@ -641,7 +641,8 @@ function chartSVG(a){
     <path d="${line(down)}" class="c-flat"/><path d="${line(plan)}" class="c-plan"/>
     <circle cx="${X(0)}" cy="${Y(42)}" r="7" class="c-now"/>
     <circle cx="${X(goal[0])}" cy="${Y(goal[1])}" r="9" class="c-goal"/>
-    <text x="${X(goal[0])-12}" y="${Y(goal[1])-12}" text-anchor="end" class="c-lab halo">${esc(when ? when.ph : 'цель')}</text>
+    <text x="${X(goal[0])-12}" y="${Y(goal[1])-12}" text-anchor="end" class="c-lab halo">${esc(a.qwhen==='asap' ? 'через 4 недели' : (when ? when.ph : 'цель'))}</text>
+    <text x="${X(6.7)}" y="${Y(90)+28}" text-anchor="middle" class="c-lab halo">с моим планом</text>
     <text x="${X(2.4)}" y="${Y(25)+26}" text-anchor="middle" class="c-lab-bad halo">если ничего не делать</text>
     <circle cx="${X(8)}" cy="${Y(7)}" r="7" class="c-bad"/></svg>`;
 }
@@ -701,11 +702,11 @@ function renderResult(){
   const ferLine = ferTxt ? `Твой ферритин ${ferTxt}. Ниже 30 это уже железодефицит.` : '';
   const tried = a.q11==='yes' && !['up'].includes(a.q13) && a.q12!=='better';
   const locked = [
-    ['Как определить причину твоего дефицита железа', main ? 'С учётом главного: ' + main.noun.replace(/^то, что /,'') : 'По твоим ответам'],
-    [stuck ? 'Почему ферритин не растёт после препаратов' : 'Что съедает твоё железо', 'Разбор твоей ситуации'],
-    ['Твой список анализов', 'Что сдать в первую очередь'],
+    ['Как определить причину твоего дефицита железа', 'У каждого причина своя, поэтому таблетки помогают не всем'],
+    [stuck ? 'Почему ферритин не растёт после препаратов' : 'Что съедает твоё железо', 'Разбор твоей ситуации: дополнительные дефициты, работа ЖКТ'],
+    ['Твой список анализов', 'Что сдать в первую очередь и как отследить результат'],
     ['Полная расшифровка анализов', 'Как читать каждую цифру'],
-    ['План восстановления железа', 'Шаг за шагом'],
+    ['План восстановления железа', 'Шаг за шагом: как быстро поменять ситуацию'],
   ];
   $app.innerHTML = `<div class="card res">
     <p class="eyebrow">Твой персональный разбор</p>
@@ -718,7 +719,7 @@ function renderResult(){
     ${factsHTML(a)}
     <div class="panel"><h3>Как может измениться твоё самочувствие</h3>${chartSVG(a)}
       <div class="legend">
-        <div><i class="lp"></i><span><b>С планом:</b> ${esc(whenTxt)}${dream ? ' ' + esc(dream.ph) : ' почувствовать себя лучше'}.</span></div>
+        <div><i class="lp"></i><span><b>С моим планом:</b> ${a.qwhen==='asap' || !a.qwhen ? 'уже через 4–6 недель ты начнёшь чувствовать себя лучше' : esc(whenTxt) + ' ' + (dream ? esc(dream.ph) : 'почувствовать себя лучше')}.</span></div>
         <div><i class="lf"></i><span><b>Если ничего не делать:</b> на прежнем уровне ты не останешься. С каждым месяцем запасы железа уходят, и становится хуже.
           ${worseNext.length ? `<ul class="worse">${worseNext.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>` : ''}</span></div>
       </div>
@@ -759,7 +760,7 @@ function renderResult(){
         <a class="btn gold" href="${CONFIG.consultUrl}" target="_blank" rel="noopener" id="buyCons">Записаться на консультацию</a>
       </div>
     </div>
-    <p class="proof">Мои клиентки, когда находим причину, поднимают ферритин на&nbsp;49&nbsp;единиц за&nbsp;месяц.</p>
+    <p class="proof">В среднем мои клиентки поднимают ферритин на&nbsp;20–50&nbsp;единиц за&nbsp;один месяц. Быстрый результат ты увидишь сама.</p>
     <button class="btn ghost" id="restart">Пройти заново</button></div>`;
   document.getElementById('buyInt').onclick = () => send('click_buy_intensive');
   if (!S.offerAt) { S.offerAt = Date.now(); save(); }
