@@ -125,7 +125,7 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .way{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
 .way b{display:block;font:600 18px Lora,Georgia,serif;color:var(--ink);margin-bottom:4px}
 .way p{margin:0;font-size:15px;line-height:1.45;color:var(--body)}
-.offer-h{font-size:14px;margin:28px 0 18px}
+.offer-h{font-size:24px;line-height:1.25;margin:30px 0 26px;text-wrap:balance}
 .ready{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:16px;border-radius:16px;background:#f9e1d6;border:2px solid #e9a68c}
 .ready span{font-size:28px}
 .ready b{display:block;font:600 19px Lora,Georgia,serif;color:#8c3d24}
@@ -146,7 +146,7 @@ textarea:focus{outline:none;border-color:var(--olive)}
 .offer.hot .price b{color:var(--olive-deep)}
 .offer .o-note{margin:4px 0 0;font-size:13px;color:#c4603f;font-weight:600}
 .offer .btn{margin-top:14px}
-.proof{text-align:center;font-size:14px;color:var(--muted);margin:14px 4px 0}
+.proof{text-align:center;font-size:15px;line-height:1.45;color:var(--body);margin:16px 4px 0}
 .free{margin:18px 0 4px;padding:16px;border-radius:16px;background:var(--olive-soft)}
 .free b{font:600 17px Lora,Georgia,serif;color:var(--ink)}
 .free p{margin:4px 0 0;font-size:15px;color:var(--body)}
@@ -750,7 +750,7 @@ function renderResult(){
     <div class="locks">${locked.map(([t,sub])=>`<div class="lock"><div class="lock-h"><span class="lock-i" aria-hidden="true">🔒</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div><div class="blur"><i></i><i></i><i></i></div></div>`).join('')}
       </div>
     <div class="ready"><span aria-hidden="true">🎁</span><div><b>Твой персональный план готов</b><p>Выбери, как ты хочешь его забрать</p></div></div>
-    <h3 class="offer-h">Как ты хочешь забрать свой план?</h3>
+    <h2 class="offer-h">Как ты хочешь забрать свой план?</h2>
     <div class="offers">
       <div class="offer hot">
         <span class="badge">Специальная цена после теста</span>
@@ -781,7 +781,7 @@ function renderResult(){
         <a class="btn gold" href="${CONFIG.consultUrl}" target="_blank" rel="noopener" id="buyCons">Записаться на консультацию</a>
       </div>
     </div>
-    <p class="proof">В среднем мои клиентки поднимают ферритин на&nbsp;20–50&nbsp;единиц за&nbsp;один месяц. Быстрый результат ты увидишь сама.</p>
+    <p class="proof">В среднем мои клиентки поднимают ферритин на&nbsp;20–50&nbsp;единиц за&nbsp;один месяц. Если хочешь поработать со мной лично — записывайся.</p>
     <button class="btn ghost" id="restart">Пройти заново</button></div>`;
   document.getElementById('buyInt').onclick = () => send('click_buy_intensive');
   if (!S.offerAt) { S.offerAt = Date.now(); save(); }
