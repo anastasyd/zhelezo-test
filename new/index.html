@@ -185,7 +185,7 @@ const CONFIG = {
   consultUrl: 'https://anastasydiet.kassa.bizon365.ru/buy/konsultaciya-zhelezodeficit', // оплата консультации 5 000 ₽
   intensiveUrl: 'https://anastasydiet.kassa.bizon365.ru/buy/intensiv-zhelezodeficit0', // интенсив по спеццене 1 000 ₽
   consultSeats: 5,            // «Осталось N мест» на консультацию
-  offerMinutes: 15,           // таймер спеццены на интенсив, минут с момента показа итога
+  offerMinutes: 60,           // таймер спеццены на интенсив, минут с момента показа итога
   intensivePrice: '1\u00a0000\u00a0₽', intensiveOld: '2\u00a0990\u00a0₽', consultPrice: '5\u00a0000\u00a0₽',
   privacyUrl: '../privacy.html',            // политика конфиденциальности
   razborStart: 'test_razbor',            // кнопка «Хочу персональный разбор»
@@ -742,7 +742,7 @@ function renderResult(){
           <li>2 урока, смотришь когда удобно, доступ навсегда</li>
         </ul>
         <p class="price"><s>${CONFIG.intensiveOld}</s> <b>${CONFIG.intensivePrice}</b></p>
-        <div class="timer"><span>До изменения цены</span><b id="tmr">15:00</b></div>
+        <div class="timer"><span>До изменения цены</span><b id="tmr">60:00</b></div>
         <a class="btn" href="${CONFIG.intensiveUrl}" target="_blank" rel="noopener" id="buyInt">Забрать интенсив за ${CONFIG.intensivePrice}</a>
       </div>
       <div class="offer">
