@@ -24,8 +24,8 @@ body{background:var(--cream);color:var(--body);font:17px/1.5 Montserrat,system-u
 .card{background:var(--card);border-radius:22px;padding:22px 20px 24px;margin-top:10px;box-shadow:0 6px 24px rgba(60,50,30,.07)}
 .pic{width:100%;aspect-ratio:16/10;border-radius:16px;background:#f6d84a;display:flex;align-items:center;justify-content:center;font-size:72px;margin-bottom:18px;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover}
-.pic.portrait{aspect-ratio:4/3;background:#e9dfcf}
-.pic.portrait img{object-position:52% 30%}
+.pic.portrait{aspect-ratio:16/9;background:#f6d84a}
+.pic.portrait img{object-fit:cover;object-position:center}
 .multi{display:inline-block;background:var(--olive-soft);color:var(--olive-deep);font-weight:600;font-size:15px;border-radius:10px;padding:6px 12px;margin:0 0 16px}
 .legal{font-size:13px;line-height:1.45;color:var(--muted);text-align:center;margin:12px 4px 0}
 .legal a{color:var(--olive-deep)}
@@ -191,7 +191,7 @@ const CONFIG = {
   razborStart: 'test_razbor',            // кнопка «Хочу персональный разбор»
   askHelicobacter: false,                // вопрос №14 после результата
   // картинки к вопросам: путь к файлу 1080×1080; пока пусто — временная заглушка-эмодзи
-  images: { welcome:'../img/nastya.jpg', q1:'../img/q1.jpg', q2:'../img/q2.jpg', q3:'../img/q3.jpg', q4:'../img/q4.jpg', q5:'../img/q5.jpg', q6:'../img/q6.jpg', q7:'../img/q7.jpg', q8:'../img/q8.jpg', q9:'../img/q9.jpg', q10:'../img/q10.jpg', q11:'../img/q11.jpg', q11b:'../img/q11b.jpg', q12:'../img/q12.jpg', q13:'../img/q13.jpg', q14:'', result:'../img/result.jpg' },
+  images: { welcome:'../img/cover.jpg', q1:'../img/q1.jpg', q2:'../img/q2.jpg', q3:'../img/q3.jpg', q4:'../img/q4.jpg', q5:'../img/q5.jpg', q6:'../img/q6.jpg', q7:'../img/q7.jpg', q8:'../img/q8.jpg', q9:'../img/q9.jpg', q10:'../img/q10.jpg', q11:'../img/q11.jpg', q11b:'../img/q11b.jpg', q12:'../img/q12.jpg', q13:'../img/q13.jpg', q14:'', result:'../img/result.jpg' },
 };
 const PLACEHOLDER = { q0:'✨', i1:'💛', q8b:'🧩', qwhen:'🎯', i2:'📈', welcome:'👋', q1:'🧪', q2:'📋', q3:'📅', q4:'⏰', q5:'🏃‍♀️', q6:'💇‍♀️', q7:'📝', q8:'🗓️', q9:'💬', q10:'🌸', q11:'💊', q11b:'💉', q12:'🙂', q13:'📊', q14:'🔬', result:'📂' };
 
@@ -609,7 +609,7 @@ const ZONES = [
 function bodySVG(a){
   const s = symptoms(a).map(o=>o.id);
   const on = ZONES.filter(z=>z.ids.some(id=>s.includes(id)));
-  const img = (CONFIG.images.welcome || '').replace('nastya.jpg','body.jpg');
+  const img = '../img/body.jpg';
   const svg = `<svg viewBox="-90 0 1204 1536" class="body" role="img" aria-label="Карта симптомов">
     <image href="${img}" x="0" y="0" width="1024" height="1536"/>
     ${ZONES.map(z=>{
