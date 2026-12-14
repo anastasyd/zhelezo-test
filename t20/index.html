@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тест на дефицит железа</title>
+<meta name="description" content="Короткий тест по симптомам: что тебя беспокоит, какие анализы уже есть и с чего начать.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f3eadd; --card:#fffdf9; --ink:#2c2a24; --body:#4d493f; --muted:#8a8478;
+  --olive:#6b7c3a; --olive-deep:#4d5a29; --olive-soft:#e7ebd8; --gold:#b98f4e; --line:#e4dccd;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--body);font:17px/1.5 Montserrat,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;height:44px}
+.back{border:0;background:none;color:var(--olive-deep);font:600 15px Montserrat;padding:8px 0;cursor:pointer}
+.back[hidden]{display:block;visibility:hidden}
+.bar{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--olive);transition:width .3s}
+.card{background:var(--card);border-radius:22px;padding:22px 20px 24px;margin-top:10px;box-shadow:0 6px 24px rgba(60,50,30,.07)}
+.pic{width:100%;aspect-ratio:16/10;border-radius:16px;background:#f6d84a;display:flex;align-items:center;justify-content:center;font-size:72px;margin-bottom:18px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic.portrait{aspect-ratio:16/9;background:#f6d84a}
+.pic.portrait img{object-fit:cover;object-position:center}
+.multi{display:inline-block;background:var(--olive-soft);color:var(--olive-deep);font-weight:600;font-size:15px;border-radius:10px;padding:6px 12px;margin:0 0 16px}
+.legal{font-size:13px;line-height:1.45;color:var(--muted);text-align:center;margin:12px 4px 0}
+.legal a{color:var(--olive-deep)}
+h1,h2{font-family:Lora,Georgia,serif;color:var(--ink);font-weight:600;line-height:1.25;margin:0 0 10px}
+h1{font-size:28px} h2{font-size:23px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font:500 17px/1.35 Montserrat;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:active{transform:scale(.99)}
+.opt.on{border-color:var(--olive);background:var(--olive-soft)}
+.box{flex:none;width:22px;height:22px;border:2px solid #c9c0ae;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.opt.on .box{background:var(--olive);border-color:var(--olive)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:17px 18px;font:700 17px Montserrat;background:var(--olive);color:#fff;cursor:pointer;text-align:center;text-decoration:none;margin-top:16px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--olive-deep);border:2px solid var(--olive);margin-top:10px}
+.btn.gold{background:var(--gold)}
+textarea{width:100%;min-height:130px;border:2px solid var(--line);border-radius:14px;padding:14px;font:17px/1.45 Montserrat;color:var(--ink);resize:vertical;background:#fff}
+textarea:focus{outline:none;border-color:var(--olive)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:16px 0 4px;cursor:pointer}
+.consent input{width:22px;height:22px;accent-color:var(--olive);flex:none;margin-top:1px}
+.consent a{color:var(--olive-deep)}
+.res p{margin:0 0 12px;color:var(--ink)}
+.res b,.card p b{color:var(--olive-deep)}
+.res h3{font:700 13px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+.small{font-size:14px;color:var(--muted);text-align:center;margin-top:14px}
+
+.eyebrow{font:700 12px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.panel{background:#fbf7ef;border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}
+.panel h3{margin-top:0}
+.gwrap{position:relative;max-width:300px;margin:0 auto}
+.gauge{width:100%;display:block}
+.gauge path{fill:none;stroke-width:18;stroke-linecap:round}
+.g-low{stroke:#c9d3a8}.g-mid{stroke:#e2c07a}.g-high{stroke:#e08a6d}
+.needle{stroke:var(--ink);stroke-width:4;stroke-linecap:round}.hub{fill:var(--ink)}
+.gnum{text-align:center;margin-top:-4px}
+.gnum b{display:block;font:600 44px/1 Lora,Georgia,serif;color:var(--ink)}
+.gnum span{font-size:13px;color:var(--muted)}
+.gzone{text-align:center;font-size:17px;margin:18px 0 6px}
+.gzone span{font-weight:700}.gzone.high span{color:#c4603f}.gzone.mid span{color:#a8772c}.gzone.low span{color:var(--olive-deep)}
+.small2{font-size:14px;line-height:1.45;color:var(--muted);margin:8px 0 0}
+.small2 b{color:var(--olive-deep)}
+.bodymap{display:flex;gap:14px;align-items:center}
+.body{width:100%;max-width:420px;display:block;margin:6px auto 0}
+.sil{fill:#e2d6c1}
+.zone{fill:#cdbfa6}.zone.lit{fill:#e07a5a;stroke:#fff;stroke-width:6}
+.lead{stroke:#c4603f;stroke-width:3}
+.zl{font:700 42px Montserrat,sans-serif;fill:#9a4a30}
+.lead-in{margin:0 0 4px}
+.pulse{fill:none;stroke:#e07a5a;stroke-width:6;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.chip{font-size:13px;padding:5px 10px;border-radius:20px;background:#efe8db;color:var(--muted)}
+.chip.lit{background:#f6d9cf;color:#9a4a30;font-weight:600}
+.chart{width:calc(100% + 16px);margin:4px -8px 0;display:block}
+.grid{stroke:var(--line);stroke-width:1}.ax{font:11px Montserrat;fill:var(--muted);text-anchor:middle}
+.c-area{fill:#6b7c3a;opacity:.13}.c-area-d{fill:#e07a5a;opacity:.12}
+.ax-y{font:600 11px Montserrat;fill:var(--muted);writing-mode:vertical-rl;text-anchor:middle}
+.c-lab3{font:600 12px Montserrat;fill:var(--muted)}.c-bad{fill:#e07a5a;stroke:#fff;stroke-width:3}.c-plan{fill:none;stroke:var(--olive);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.c-flat{fill:none;stroke:#e07a5a;stroke-width:4;stroke-dasharray:8 6;stroke-linecap:round}
+.syms{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.sym{font-size:15px;padding:7px 12px;border-radius:20px;background:#f6e3da;color:#8c4128}
+.sym.main{background:#e07a5a;color:#fff;font-weight:600}
+.facts{margin:0 0 6px;display:flex;flex-direction:column;gap:0}
+.facts div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{flex:none;width:112px;font-size:15px;color:var(--muted)}
+.facts dd{margin:0;min-width:0;font-size:16px;line-height:1.4;color:var(--ink);font-weight:600}
+.facts dd small{display:block;font-weight:500;color:#c4603f;font-size:15px;margin-top:3px}
+.facts dd em{display:block;font-style:normal;font-weight:700;color:#c4603f;font-size:16px;line-height:1.35;margin-top:4px}
+.need{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:var(--olive-soft);font-size:15px;line-height:1.45;color:var(--ink)}
+.need b{color:var(--olive-deep)}
+.fer{margin:4px 0 8px;font-size:15px;color:var(--ink);font-weight:600}
+.worse{margin:12px 0 0;padding-left:18px;font-size:15px;line-height:1.45;color:var(--ink)}
+.worse li{margin:0 0 10px;padding-left:2px}.worse li::marker{color:#e07a5a}
+.now{margin:6px 0 0;font:600 17px Lora,Georgia,serif;color:#c4603f}
+.legend{display:flex;flex-direction:column;gap:16px;margin:12px 0 14px}
+.legend div{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--ink)}
+.legend i{flex:none;width:22px;height:4px;border-radius:2px;margin-top:9px}
+.legend .lp{background:var(--olive)}.legend .lf{background:repeating-linear-gradient(90deg,#e07a5a 0 6px,transparent 6px 10px)}
+.legend b{font-weight:700}
+.c-now{fill:#e08a6d}.c-goal{fill:var(--gold);stroke:#fff;stroke-width:3}
+.c-lab{font:700 13px Montserrat;fill:var(--olive-deep)}
+.c-lab-bad{font:700 12px Montserrat;fill:#c4603f}
+.halo{paint-order:stroke;stroke:#fbf7ef;stroke-width:5px;stroke-linejoin:round}.c-lab2{font:11px Montserrat;fill:var(--muted)}
+.locks{display:flex;flex-direction:column;gap:10px}
+.lock{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.lock-h{display:flex;gap:12px;align-items:center}
+.lock-h b{display:block;color:var(--ink);font-size:16px;line-height:1.3}
+.lock-h small{color:var(--muted);font-size:13px}
+.lock-i{font-size:20px}
+.blur{margin-top:10px;filter:blur(3px);display:flex;flex-direction:column;gap:7px}
+.blur i{display:block;height:9px;border-radius:5px;background:#e4dccd}
+.blur i:nth-child(2){width:85%}.blur i:nth-child(3){width:60%}
+.lock.gift{background:#fbf3df;border-color:#e6cf9a}
+.ways{display:flex;flex-direction:column;gap:10px}
+.way{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.way b{display:block;font:600 18px Lora,Georgia,serif;color:var(--ink);margin-bottom:4px}
+.way p{margin:0;font-size:15px;line-height:1.45;color:var(--body)}
+.offer-h{font-size:14px;margin:28px 0 18px}
+.ready{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:16px;border-radius:16px;background:#f9e1d6;border:2px solid #e9a68c}
+.ready span{font-size:28px}
+.ready b{display:block;font:600 19px Lora,Georgia,serif;color:#8c3d24}
+.ready p{margin:2px 0 0;font-size:15px;color:#8c4128}
+.timer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 14px;border-radius:12px;background:#f9e1d6;color:#8c3d24;font-size:14px;font-weight:600}
+.timer b{font:700 22px Montserrat;font-variant-numeric:tabular-nums;color:#c4603f}
+.offers{display:flex;flex-direction:column;gap:14px}
+.offer{position:relative;border:2px solid var(--line);border-radius:18px;padding:18px 16px 16px;background:#fff}
+.offer.hot{border-color:var(--olive);box-shadow:0 8px 24px rgba(77,90,41,.14);padding-top:26px}
+.badge{position:absolute;top:-12px;left:16px;background:var(--olive);color:#fff;font:700 12px Montserrat;letter-spacing:.03em;padding:5px 12px;border-radius:20px}
+.o-kind{margin:0 0 2px;font:700 12px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.o-name{display:block;font:600 20px/1.25 Lora,Georgia,serif;color:var(--ink);margin-bottom:10px}
+.offer ul{margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.45;color:var(--body)}
+.offer li{margin-bottom:5px}.offer li::marker{color:var(--olive)}
+.price{margin:0;display:flex;align-items:baseline;gap:10px}
+.price s{color:var(--muted);font-size:17px}
+.price b{font:600 32px Lora,Georgia,serif;color:var(--ink)}
+.offer.hot .price b{color:var(--olive-deep)}
+.offer .o-note{margin:4px 0 0;font-size:13px;color:#c4603f;font-weight:600}
+.offer .btn{margin-top:14px}
+.proof{text-align:center;font-size:14px;color:var(--muted);margin:14px 4px 0}
+.free{margin:18px 0 4px;padding:16px;border-radius:16px;background:var(--olive-soft)}
+.free b{font:600 17px Lora,Georgia,serif;color:var(--ink)}
+.free p{margin:4px 0 0;font-size:15px;color:var(--body)}
+.free .btn{margin-top:12px}
+.cta{background:var(--olive-soft);border-radius:18px;padding:18px 16px;margin:20px 0 4px}
+.cta p{margin:0 0 4px;color:var(--ink)}
+.analyzing{text-align:center}
+.ring{position:relative;width:150px;margin:18px auto}
+.ring svg{width:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:10}.ring-fg{fill:none;stroke:var(--olive);stroke-width:10;stroke-linecap:round}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 30px Lora,Georgia,serif;color:var(--ink)}
+.checks{list-style:none;padding:0;margin:8px 0 0;text-align:left;display:flex;flex-direction:column;gap:10px}
+.checks li{padding-left:30px;position:relative;color:var(--muted);transition:color .3s}
+.checks li::before{content:'';position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}
+.checks li.now{color:var(--ink)}
+.checks li.done{color:var(--ink)}
+.checks li.done::before{background:var(--olive);border-color:var(--olive)}
+.checks li.done::after{content:'✓';position:absolute;left:5px;top:1px;color:#fff;font-size:13px;font-weight:700}
+.info p b{color:var(--olive-deep)}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="back" id="back" hidden>← Назад</button><div class="bar"><i id="bar"></i></div></div>
+  <div id="app"></div>
+</div>
+
+<script>
+/* ================= НАСТРОЙКИ (менять здесь) ================= */
+const CONFIG = {
+  version: 'zhelezo-test-v3',
+  bot: 'Anastasy_diet_bot',              // бот, куда уходит человек за материалами
+  startPrefix: 'test_',                  // t.me/<bot>?start=test_<ветка>
+  endpoint: '/test/api/answers',         // приёмник ответов на сервере (делает Дмитрий)
+  consultUrl: 'https://anastasydiet.kassa.bizon365.ru/buy/konsultaciya-zhelezodeficit', // оплата консультации 5 000 ₽
+  intensiveUrl: 'https://anastasydiet.kassa.bizon365.ru/buy/intensiv-zhelezodeficit0', // интенсив по спеццене 1 000 ₽
+  consultSeats: 5,            // «Осталось N мест» на консультацию
+  offerMinutes: 60,           // таймер спеццены на интенсив, минут с момента показа итога
+  intensivePrice: '1\u00a0000\u00a0₽', intensiveOld: '2\u00a0990\u00a0₽', consultPrice: '5\u00a0000\u00a0₽',
+  privacyUrl: '../privacy.html',            // политика конфиденциальности
+  razborStart: 'test_razbor',            // кнопка «Хочу персональный разбор»
+  askHelicobacter: false,                // вопрос №14 после результата
+  // картинки к вопросам: путь к файлу 1080×1080; пока пусто — временная заглушка-эмодзи
+  images: { q0:'../img/q0.jpg', i1:'../img/i1.jpg', q8b:'../img/q8b.jpg', qwhen:'../img/qwhen.jpg', i2:'../img/i2.jpg', welcome:'../img/cover.jpg', q1:'../img/q1.jpg', q2:'../img/q2.jpg', q3:'../img/q3.jpg', q4:'../img/q4.jpg', q5:'../img/q5.jpg', q6:'../img/q6.jpg', q7:'../img/q7.jpg', q8:'../img/q8.jpg', q9:'../img/q9.jpg', q10:'../img/q10.jpg', q11:'../img/q11.jpg', q11b:'../img/q11b.jpg', q12:'../img/q12.jpg', q13:'../img/q13.jpg', q14:'', result:'../img/result.jpg' },
+};
+const PLACEHOLDER = { q0:'✨', i1:'💛', q8b:'🧩', qwhen:'🎯', i2:'📈', welcome:'👋', q1:'🧪', q2:'📋', q3:'📅', q4:'⏰', q5:'🏃‍♀️', q6:'💇‍♀️', q7:'📝', q8:'🗓️', q9:'💬', q10:'🌸', q11:'💊', q11b:'💉', q12:'🙂', q13:'📊', q14:'🔬', result:'📂' };
+
+const TEXT = {
+  welcomeTitle: 'Привет! На связи нутрициолог Анастасия Доценко',
+  welcome: '<p>Этот тест поможет понять, <b>что с тобой происходит прямо сейчас</b>.</p><p>Мы соберём твои симптомы, и я помогу в них разобраться: подготовлю для тебя <b>список анализов и материалы</b>, с которых можно начать.</p><p>Я работаю с темой дефицита железа <b>6&nbsp;лет</b>, и мои клиентки <b>поднимают ферритин на&nbsp;49&nbsp;единиц за&nbsp;один месяц</b>.</p><p>Давай приступать к тесту!</p>',
+  start: 'Начать тест',
+  skip: 'Сразу забрать методичку',
+  multi: 'Можно выбрать несколько вариантов',
+};
+
+/* ================= ВОПРОСЫ ================= */
+// noun — как симптом звучит внутри фразы итога
+const Q = [
+  { id:'q0', type:'single', title:'Чего тебе хочется больше всего?', hint:'Представь, что всё уже получилось', options:[
+    {id:'energy', label:'Просыпаться бодрой и с энергией', ph:'просыпаться бодрой и с энергией'},
+    {id:'hair', label:'Вернуть густые красивые волосы', ph:'вернуть густые красивые волосы'},
+    {id:'day', label:'Не уставать к обеду, успевать всё', ph:'не уставать к обеду и успевать всё'},
+    {id:'sport', label:'Снова тренироваться с удовольствием', ph:'снова тренироваться с удовольствием'},
+    {id:'head', label:'Ясная голова и хорошая память', ph:'ясная голова и хорошая память'},
+    {id:'skin', label:'Красивая кожа и крепкие ногти', ph:'красивая кожа и крепкие ногти'} ]},
+  { id:'q1', type:'single', title:'Какие анализы ты уже сдавала?', options:[
+    {id:'both', label:'Ферритин и общий анализ крови'},
+    {id:'ferritin', label:'Только ферритин'},
+    {id:'cbc', label:'Только общий анализ крови'},
+    {id:'none', label:'Пока ничего'},
+    {id:'dontknow', label:'Не помню'} ]},
+  { id:'q2', type:'single', title:'Помнишь свой последний ферритин?', hint:'Результат в нг/мл или мкг/л',
+    show:a=>['both','ferritin'].includes(a.q1), options:[
+    {id:'lt10', label:'Меньше 10'},
+    {id:'10_20', label:'От 10 до 20'},
+    {id:'20_30', label:'От 20 до 30'},
+    {id:'30_50', label:'От 30 до 50'},
+    {id:'50plus', label:'50 и выше'},
+    {id:'dontknow', label:'Не помню'} ]},
+  { id:'q3', type:'single', title:'Когда ты сдавала эти анализы?',
+    show:a=>['both','ferritin','cbc'].includes(a.q1), options:[
+    {id:'this_month', label:'В этом месяце'},
+    {id:'1_3m', label:'1–3 месяца назад'},
+    {id:'3_6m', label:'3–6 месяцев назад'},
+    {id:'gt6m', label:'Больше полугода назад'},
+    {id:'dontknow', label:'Не помню'} ]},
+  // group — в какое предложение итога попадает симптом; ph — как он звучит внутри фразы; noun — для «больше всего беспокоит»
+  { id:'q4', type:'multi', title:'Как у тебя с энергией и сном?', options:[
+    {id:'hard_wake', label:'Тяжело проснуться утром', group:'sleep', ph:'тяжело проснуться утром', noun:'то, что тяжело проснуться утром'},
+    {id:'wake_tired', label:'Просыпаюсь уже уставшей', group:'sleep', ph:'просыпаешься уже уставшей', noun:'то, что ты просыпаешься уже уставшей'},
+    {id:'sleepy_lunch', label:'После обеда клонит в сон', group:'energy', ph:'после обеда клонит в сон', noun:'сонливость после обеда'},
+    {id:'insomnia', label:'Долго засыпаю, бессонница', group:'sleep', ph:'долго не получается уснуть', noun:'бессонница'},
+    {id:'night_wake', label:'Просыпаюсь ночью', group:'sleep', ph:'просыпаешься ночью', noun:'ночные пробуждения'},
+    {id:'tired_fast', label:'Быстро устаю, днём нет энергии', group:'energy', ph:'быстро устаёшь', noun:'то, что ты быстро устаёшь и днём нет энергии'},
+    {id:'no_evening', label:'К вечеру совсем нет сил', group:'energy', ph:'к вечеру совсем нет сил', noun:'то, что к вечеру совсем нет сил'},
+    {id:'nothing', label:'Ничего из списка', none:true} ]},
+  { id:'q5', type:'multi', title:'Как твоё самочувствие днём?', options:[
+    {id:'dizzy', label:'Бывает головокружение', group:'body', ph:'бывает головокружение', noun:'головокружение'},
+    {id:'heart', label:'Сильное или частое сердцебиение', group:'body', ph:'сердце бьётся сильно или часто', noun:'сильное или частое сердцебиение'},
+    {id:'breath', label:'Тяжело дышать на лестнице', group:'body', ph:'тяжело дышать на лестнице', noun:'одышка на лестнице'},
+    {id:'sport', label:'Нет сил на тренировки, они даются тяжелее', group:'energy', ph:'нет сил на тренировки', noun:'то, что нет сил на тренировки'},
+    {id:'chores', label:'Нет сил на домашние дела и хобби', group:'energy', ph:'нет сил на домашние дела и хобби', noun:'то, что нет сил на домашние дела и хобби'},
+    {id:'workday', label:'Тяжело выдержать рабочий день', group:'energy', ph:'тяжело выдержать рабочий день', noun:'то, что тяжело выдержать рабочий день'},
+    {id:'focus', label:'Трудно сосредоточиться', group:'head', ph:'трудно сосредоточиться', noun:'то, что трудно сосредоточиться'},
+    {id:'memory', label:'Плохая память, медленно соображаю', group:'head', ph:'подводит память', noun:'то, что подводит память'},
+    {id:'nothing', label:'Ничего из списка', none:true} ]},
+  { id:'q6', type:'multi', title:'Что замечаешь с волосами, кожей или ногтями?', options:[
+    {id:'hair', label:'Сильно выпадают волосы', group:'looks', ph:'сильное выпадение волос', noun:'выпадение волос'},
+    {id:'split', label:'Волосы секутся', group:'looks', ph:'секущиеся волосы', noun:'то, что волосы секутся'},
+    {id:'nails', label:'Ломаются ногти', group:'looks', ph:'ломкие ногти', noun:'ломкие ногти'},
+    {id:'cheilitis', label:'Заеды в уголках рта', group:'looks', ph:'заеды в уголках рта', noun:'заеды в уголках рта'},
+    {id:'circles', label:'Круги под глазами', group:'looks', ph:'круги под глазами', noun:'круги под глазами'},
+    {id:'dry_skin', label:'Кожа стала суше', group:'looks', ph:'сухость кожи', noun:'сухость кожи'},
+    {id:'wrinkles', label:'Появились морщины', group:'looks', ph:'новые морщины', noun:'появившиеся морщины'},
+    {id:'pigment', label:'Есть пигментация', group:'looks', ph:'пигментацию', noun:'пигментация'},
+    {id:'bruises', label:'Легко появляются синяки, даже от лёгкого касания', group:'looks', ph:'синяки даже от лёгкого касания', noun:'синяки от лёгкого касания'},
+    {id:'nothing', label:'Ничего из списка', none:true} ]},
+  { id:'i1', type:'info', title:'Знакомо?', show:a=>symptoms(a).length>0, text:a=>mirrorText(a) },
+  { id:'q7', type:'single', title:'Что из этого беспокоит тебя больше всего?', dynamic:true,
+    show:a=>symptoms(a).length>1 },
+  { id:'q8', type:'single', title:'Как давно тебя это беспокоит?',
+    show:a=>symptoms(a).length>0, options:[
+    {id:'lt1m', label:'Меньше месяца'},
+    {id:'1_3m', label:'1–3 месяца'},
+    {id:'gt3m', label:'Больше 3 месяцев'},
+    {id:'hard', label:'Сложно сказать'} ]},
+  { id:'q8b', type:'multi', title:'Как это отражается на твоей жизни?', show:a=>symptoms(a).length>0, options:[
+    {id:'work', label:'Работа: трудно быть продуктивной', ph:'на работе'},
+    {id:'family', label:'Близкие: нет сил на семью и детей', ph:'на близких'},
+    {id:'looks', label:'Внешность и уверенность в себе', ph:'на внешности и уверенности в себе'},
+    {id:'sport', label:'Спорт и активность', ph:'на спорте'},
+    {id:'mood', label:'Настроение: раздражаюсь, плачу без повода', ph:'на настроении'},
+    {id:'plans', label:'Откладываю планы и мечты', ph:'на твоих планах'},
+    {id:'nothing', label:'Пока ни на чём', none:true} ]},
+  { id:'qwhen', type:'single', title:'К какому моменту хочешь почувствовать себя лучше?', options:[
+    {id:'asap', label:'Как можно скорее', ph:'как можно скорее'},
+    {id:'month', label:'Через месяц', ph:'через месяц'},
+    {id:'event', label:'К отпуску или важному событию', ph:'к важному событию'},
+    {id:'nohurry', label:'Не тороплюсь, главное — результат', ph:'в своём темпе'} ]},
+  { id:'q9', type:'text', title:'Что ещё тебя беспокоит или что ты хочешь добавить своими словами?',
+    hint:'Достаточно описать самочувствие своими словами, документы и фото присылать не нужно.',
+    placeholder:'Например, к обеду у меня уже нет сил работать' },
+  { id:'q10', type:'single', title:'Месячные у тебя обычно обильные?', skippable:true, options:[
+    {id:'yes', label:'Да'}, {id:'no', label:'Нет'}, {id:'hard', label:'Сложно сказать'}, {id:'na', label:'Неактуально'} ]},
+  { id:'q11', type:'single', title:'Ты уже пробовала принимать железо?', options:[
+    {id:'yes', label:'Да'}, {id:'no', label:'Нет'}, {id:'dontknow', label:'Не помню'} ]},
+  { id:'q11b', type:'multi', title:'Какое железо ты принимала?', show:a=>a.q11==='yes', options:[
+    {id:'pharmacy', label:'Аптечный препарат', ph:'аптечный препарат'},
+    {id:'supplement', label:'БАД с железом', ph:'БАД с железом'},
+    {id:'chelate', label:'Хелатное железо', ph:'хелатное железо'},
+    {id:'liquid', label:'Жидкое железо', ph:'жидкое железо'},
+    {id:'iv', label:'Капельницы или уколы железа', ph:'капельницы или уколы'},
+    {id:'nothing', label:'Не помню', none:true} ]},
+  { id:'q12', type:'single', title:'Как изменилось самочувствие после железа?', show:a=>a.q11==='yes', options:[
+    {id:'better', label:'Стало лучше'},
+    {id:'same', label:'Почти не изменилось'},
+    {id:'temp', label:'Стало лучше на время'},
+    {id:'worse', label:'Стало хуже'},
+    {id:'hard', label:'Сложно сказать'} ]},
+  { id:'q13', type:'single', title:'Что произошло с показателями после приёма железа?', show:a=>a.q11==='yes', options:[
+    {id:'up', label:'Выросли'},
+    {id:'flat', label:'Почти не изменились'},
+    {id:'up_down', label:'Выросли и снова упали'},
+    {id:'forgot', label:'Пересдавала, но не помню результат'},
+    {id:'not_retested', label:'Не пересдавала'} ]},
+  { id:'i2', type:'info', title:'Последний шаг',
+    text:'Сейчас я сопоставлю твои ответы и соберу **персональный разбор**: что стоит за твоими симптомами, какие анализы нужны именно тебе и с чего начать.\n\nМои клиентки, когда находим причину, **поднимают ферритин на 49 единиц за месяц**.', button:'Собрать мой разбор' },
+];
+const Q14 = { id:'q14', type:'single', title:'Ты когда-нибудь проверялась на Helicobacter pylori?', skippable:true, options:[
+  {id:'never', label:'Не проверялась'}, {id:'neg', label:'Результат был отрицательный'},
+  {id:'pos', label:'Результат был положительный'}, {id:'dontknow', label:'Не помню'} ]};
+
+/* ================= ВЕТКИ И ТЕКСТЫ ИТОГА ================= */
+const BRANCHES = {
+  up_down: { intro:'Если сохранились результаты до и после приёма и при повторном снижении, собери их вместе с датами.' },
+  flat:    { intro:'Если сохранились результаты до и после приёма, собери их вместе с датами.' },
+  start:   { intro:'Начни с базового списка анализов: он покажет, что происходит с железом прямо сейчас.' },
+  have:    { intro:'Подними то, что уже сдавала, и сверь со списком: что-то у тебя уже есть, а что-то стоит досдать.' },
+};
+function branchOf(a){
+  if (a.q13==='up_down') return 'up_down';
+  if (a.q13==='flat') return 'flat';
+  if (['none','dontknow'].includes(a.q1)) return 'start';
+  return 'have';
+}
+
+/* ================= ЛОГИКА ================= */
+const KEY = 'zhelezo_test_v3';
+const URLP = new URLSearchParams(location.search);
+let S = null;
+S = load() || fresh();
+if (URLP.get('uid')) S.uid = URLP.get('uid');
+// uid — Telegram id: бот сам дописывает его к ссылкам на anastasy.pro
+function fresh(){ return { id: rid(), uid: URLP.get('uid') || (S && S.uid) || '', src: URLP.get('src') || URLP.get('utm_content') || URLP.get('utm_source') || '', utm: Object.fromEntries([...URLP].filter(([k])=>k.startsWith('utm_'))), stage:'welcome', step:0, answers:{}, consent:false, started:Date.now() }; }
+function rid(){ return Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-4); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+
+const qById = id => Q.find(q=>q.id===id);
+const allSym = () => ['q4','q5','q6'].flatMap(id=>qById(id).options).filter(o=>!o.none);
+function symptoms(a){ const ids = [...(a.q4||[]), ...(a.q5||[]), ...(a.q6||[])].filter(x=>x!=='nothing'); return allSym().filter(o=>ids.includes(o.id)); }
+function visible(){ return Q.filter(q=>!q.show || q.show(S.answers)); }
+function mainComplaint(a){ const s = symptoms(a); if (s.length===1) return s[0].id; if (a.q7 && a.q7!=='hard' && s.some(o=>o.id===a.q7)) return a.q7; return null; }
+
+// убрать ответы веток, которые стали недоступны
+function prune(){
+  const vis = new Set(visible().map(q=>q.id));
+  for (const q of Q) if (!vis.has(q.id)) delete S.answers[q.id];
+  if (S.answers.q7 && S.answers.q7!=='hard' && !symptoms(S.answers).some(o=>o.id===S.answers.q7)) delete S.answers.q7;
+}
+
+const $app = document.getElementById('app'), $back = document.getElementById('back'), $bar = document.getElementById('bar');
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function pic(key){ const src = CONFIG.images[key]; return `<div class="pic${key==='welcome'&&src?' portrait':''}">${src ? `<img src="${esc(src)}" alt="" onerror="this.parentNode.textContent='${PLACEHOLDER[key]}'">` : PLACEHOLDER[key]}</div>`; }
+
+function render(){
+  window.scrollTo(0,0);
+  if (S.stage==='welcome') return renderWelcome();
+  if (S.stage==='quiz') return renderQuestion();
+  if (S.stage==='analyzing') return renderAnalyzing();
+  if (S.stage==='result') return renderResult();
+  if (S.stage==='skipped') return renderSkipped();
+}
+
+function renderWelcome(){
+  $back.hidden = true; $bar.style.width = '0';
+  const resume = Object.keys(S.answers).length > 0;
+  const policy = `<a href="${esc(CONFIG.privacyUrl)}" target="_blank" rel="noopener">политикой конфиденциальности</a>`;
+  $app.innerHTML = `<div class="card">${pic('welcome')}
+    <h1>${TEXT.welcomeTitle}</h1>${TEXT.welcome}
+    <button class="btn" id="go">${resume ? 'Продолжить тест' : TEXT.start}</button>
+    <p class="legal">Нажимая кнопку, ты соглашаешься с ${policy} и на обработку персональных данных</p>
+    ${resume ? '<button class="btn ghost" id="again">Начать заново</button>' : ''}
+    <button class="btn ghost" id="skip">${TEXT.skip}</button></div>`;
+  document.getElementById('go').onclick = () => { S.consent = true; S.stage='quiz'; S.consentAt = S.consentAt || new Date().toISOString(); save(); send('start'); render(); };
+  document.getElementById('skip').onclick = () => { S.stage='skipped'; save(); render(); };
+  const again = document.getElementById('again'); if (again) again.onclick = () => { S = fresh(); save(); render(); };
+}
+
+function renderQuestion(){
+  const vis = visible();
+  if (S.step >= vis.length) { finish(); return; }
+  const q = vis[S.step];
+  $back.hidden = false; $bar.style.width = Math.round(S.step / vis.length * 100) + '%';
+  let opts = q.options;
+  if (q.dynamic) opts = [...symptoms(S.answers).map(o=>({id:o.id, label:o.label})), {id:'hard', label:'Сложно выбрать'}];
+  const cur = S.answers[q.id];
+  let body = '';
+  if (q.type==='info') {
+    $app.innerHTML = `<div class="card info">${pic(q.id)}<h2>${esc(q.title)}</h2>${md(typeof q.text==='function' ? q.text(S.answers) : q.text)}<button class="btn" id="next">${q.button||'Дальше'}</button></div>`;
+    document.getElementById('next').onclick = advance;
+    return;
+  }
+  if (q.type==='text') {
+    body = `<textarea id="txt" placeholder="${esc(q.placeholder)}">${esc(cur||'')}</textarea>
+      <button class="btn" id="next">Дальше</button><button class="btn ghost" id="skipq">Пропустить</button>`;
+  } else {
+    body = '<div class="opts">' + opts.map(o => {
+      const on = q.type==='multi' ? (cur||[]).includes(o.id) : cur===o.id;
+      return `<button class="opt ${on?'on':''}" data-id="${o.id}">${q.type==='multi' ? `<span class="box">${on?'✓':''}</span>` : ''}<span>${esc(o.label)}</span></button>`;
+    }).join('') + '</div>';
+    if (q.type==='multi') body += `<button class="btn" id="next" ${(cur||[]).length?'':'disabled'}>Дальше</button>`;
+    if (q.skippable) body += `<button class="btn ghost" id="skipq">Пропустить</button>`;
+  }
+  $app.innerHTML = `<div class="card">${pic(q.id)}<h2>${esc(q.title)}</h2>${q.hint?`<p class="hint">${esc(q.hint)}</p>`:''}${q.type==='multi'?`<div class="multi">${TEXT.multi}</div>`:''}${body}</div>`;
+
+  $app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const id = b.dataset.id;
+    if (q.type==='multi') {
+      const none = q.options.find(o=>o.none)?.id;
+      let v = new Set(S.answers[q.id]||[]);
+      if (id===none) v = v.has(id) ? new Set() : new Set([id]);
+      else { v.delete(none); v.has(id) ? v.delete(id) : v.add(id); }
+      S.answers[q.id] = [...v]; save(); renderQuestion();
+    } else {
+      S.answers[q.id] = id; advance();
+    }
+  });
+  const next = document.getElementById('next');
+  if (next) next.onclick = () => {
+    if (q.type==='text') { const t = document.getElementById('txt').value.trim(); S.answers[q.id] = t || '__skipped'; }
+    advance();
+  };
+  const sk = document.getElementById('skipq'); if (sk) sk.onclick = () => { S.answers[q.id] = '__skipped'; advance(); };
+}
+function advance(){ prune(); S.step++; save(); render(); }
+
+$back.onclick = () => {
+  if (S.stage==='quiz') { if (S.step===0) S.stage='welcome'; else S.step--; }
+  else if (S.stage==='result' || S.stage==='skipped' || S.stage==='analyzing') { S.stage = S.stage==='skipped' ? 'welcome' : 'quiz'; S.step = Math.max(0, visible().length-1); }
+  save(); render();
+};
+
+function finish(){
+  S.stage='analyzing'; S.branch = branchOf(S.answers); S.finished = new Date().toISOString(); save();
+  send('result'); render();
+}
+
+function renderAnalyzing(){
+  $back.hidden = true; $bar.style.width = '100%';
+  const a = S.answers, steps = [
+    'Сопоставляю твои симптомы',
+    a.q1 && !['none','dontknow'].includes(a.q1) ? 'Смотрю историю твоих анализов' : 'Подбираю анализы, с которых начать',
+    a.q11==='yes' ? 'Разбираю, почему не помогло железо' : 'Ищу, что может съедать твоё железо',
+    'Собираю твой персональный разбор' ];
+  $app.innerHTML = `<div class="card analyzing"><h2>Анализирую твои ответы…</h2>
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ring"/></svg><b id="pct">0%</b></div>
+    <ul class="checks">${steps.map((t,i)=>`<li id="st${i}">${esc(t)}</li>`).join('')}</ul></div>`;
+  const total = 5200, t0 = performance.now(), C = 2*Math.PI*52, ring = document.getElementById('ring');
+  ring.style.strokeDasharray = C;
+  (function tick(now){
+    if (S.stage!=='analyzing') return;
+    const k = Math.min(1, (now - t0) / total);
+    ring.style.strokeDashoffset = C * (1 - k);
+    document.getElementById('pct').textContent = Math.round(k*100) + '%';
+    steps.forEach((_,i)=>{ if (k >= (i+1)/steps.length - 0.02) document.getElementById('st'+i).className = 'done'; else if (k >= i/steps.length) document.getElementById('st'+i).className = 'now'; });
+    if (k < 1) requestAnimationFrame(tick); else setTimeout(()=>{ S.stage='result'; save(); render(); }, 500);
+  })(t0);
+}
+
+/* ---------- итоговый текст ---------- */
+const join = arr => arr.length<2 ? (arr[0]||'') : arr.slice(0,-1).join(', ') + ' и ' + arr[arr.length-1];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+// «о чём это говорит»: в итог попадают максимум 2, сначала по главной жалобе
+const HINTS = [
+  { ids:['hair'], text:'Выпадение волос часто говорит нам о **дефиците белка и железа**.' },
+  { ids:['cheilitis'], text:'Заеды в уголках рта часто говорят о **нехватке витаминов группы B и железа**.' },
+  { ids:['nails','split'], text:'Ломкие ногти и секущиеся волосы часто связаны с **нехваткой железа и белка**.' },
+  { ids:['breath','heart','dizzy'], text:'Одышка, сердцебиение и головокружение бывают, когда **тканям не хватает кислорода**, и сердцу приходится работать за двоих.' },
+  { ids:['tired_fast','no_evening','wake_tired','sport','chores','workday','sleepy_lunch'], text:'Постоянная усталость — **один из первых признаков нехватки железа**: клеткам не хватает кислорода, чтобы давать тебе энергию.' },
+  { ids:['focus','memory'], text:'Трудности с концентрацией и памятью бывают при **нехватке железа и витамина B12**.' },
+];
+
+const DURATION = {
+  lt1m: '**Это началось меньше месяца назад**, и сейчас самое время разобраться, пока состояние не затянулось.',
+  '1_3m': '**И так уже 1–3 месяца.** Организм всё это время работает на пределе, и это не «просто устала».',
+  gt3m: '**И так уже больше 3 месяцев.** Организм очень долго работает на пределе, и это точно не «просто устала».',
+};
+
+const FERRITIN = {
+  lt10: 'Последний ферритин был **меньше 10**. Ферритин ниже 30 уже считается **железодефицитным состоянием**, а у тебя он **значительно ниже**.',
+  '10_20': 'Последний ферритин был **от 10 до 20**. Ферритин ниже 30 уже считается **железодефицитным состоянием**.',
+  '20_30': 'Последний ферритин был **от 20 до 30**. Ферритин ниже 30 уже считается **железодефицитным состоянием**.',
+  '30_50': 'Последний ферритин был от 30 до 50. Это выше порога дефицита, но раз симптомы есть, важно посмотреть шире: что ещё может давать такое самочувствие.',
+  '50plus': 'Последний ферритин был 50 и выше. Это выше порога дефицита, но раз симптомы есть, важно посмотреть шире: что ещё может давать такое самочувствие.',
+};
+
+// метафоры: человек должен узнать себя. В итог попадают максимум 2, сначала по главной жалобе
+const METAPHOR = {
+  sleep: 'Каждое утро как день сурка: будильник звенит, а сил начинать новый день просто нет, будто и не спала вовсе.',
+  energy: 'Хочется жить, строить планы, гулять, заниматься собой, а батарейка садится уже к обеду, и на всё остальное сил просто не остаётся.',
+  body: 'Пара лестничных пролётов, и сердце колотится так, будто пробежала марафон.',
+  head: 'Голова как в тумане: читаешь одно и то же по три раза, теряешь мысль на полуслове и забываешь, зачем зашла в комнату.',
+  looks: 'Даже зеркало это замечает: волосы, кожа и ногти будто тоже устали, и никакой уход не спасает.',
+};
+
+function symptomsText(a){
+  const s = symptoms(a); if (!s.length) return null;
+  const mainId = mainComplaint(a), main = s.find(o=>o.id===mainId);
+  // группы: сначала группа главной жалобы, потом по числу отмеченных
+  const groups = ['sleep','energy','body','head','looks'].filter(g=>s.some(o=>o.group===g))
+    .sort((x,y)=> (main && main.group===y) - (main && main.group===x) || s.filter(o=>o.group===y).length - s.filter(o=>o.group===x).length);
+  const out = [METAPHOR[groups[0]]];
+  const rest = s.filter(o=>o.id!==mainId).slice(0,3).map(o=>o.ph);
+  if (main) out.push(`Сильнее всего тебя беспокоит **${main.noun}**${rest.length ? ', а ещё ' + join(rest) : ''}.`);
+  else out.push(`Ты отметила: **${join(s.slice(0,4).map(o=>o.ph))}**.`);
+  const imp = (a.q8b||[]).filter(x=>x!=='nothing').map(id=>qById('q8b').options.find(o=>o.id===id).ph);
+  if (imp.length) out.push(`И это уже отражается **${join(imp)}**.`);
+  if (DURATION[a.q8]) out.push(DURATION[a.q8]);
+  return out.join('\n\n');
+}
+
+function hintsText(a){
+  const s = symptoms(a).map(o=>o.id); if (!s.length) return null;
+  const mainH = HINTS.find(h=>h.ids.includes(mainComplaint(a)));
+  const picked = [mainH, ...HINTS.filter(h=>h!==mainH && h.ids.some(id=>s.includes(id)))].filter(Boolean).slice(0,2);
+  if (!picked.length) return null;
+  return picked.map(h=>h.text).join('\n\n') + '\n\nПоэтому нам важно **проверить полный список анализов и найти, в чём конкретно причина**.';
+}
+
+function knownText(a){
+  const k = [];
+  const tests = {both:'общий анализ крови и ферритин', ferritin:'ферритин', cbc:'общий анализ крови'}[a.q1];
+  const when = {this_month:'в этом месяце', '1_3m':'1–3 месяца назад', '3_6m':'3–6 месяцев назад', gt6m:'больше полугода назад'}[a.q3];
+  if (tests) k.push(`Ты сдавала ${tests}${when ? ' ' + when : ''}.`);
+  else k.push('Ферритин и общий анализ крови ты пока не сдавала или не помнишь результаты. Значит, начнём с них.');
+  if (FERRITIN[a.q2]) k.push(FERRITIN[a.q2]);
+  if (a.q11==='yes') k.push('\n\n');
+  let stuck = false;
+  if (a.q11==='yes') {
+    const types = (a.q11b||[]).filter(x=>x!=='nothing').map(id=>Q.find(q=>q.id==='q11b').options.find(o=>o.id===id).ph);
+    let p = 'Ты уже принимала железо' + (types.length ? ` (${join(types)})` : '');
+    p += { up:', и показатели выросли.', flat:', но показатели почти не изменились.', up_down:': показатели выросли, а потом снова упали.',
+           forgot:', пересдавала анализы, но не помнишь результат.', not_retested:', но анализы после этого не пересдавала.' }[a.q13] || '.';
+    k.push(p);
+    const feel = { better:'Самочувствие стало лучше.', same:'А самочувствие почти не изменилось.', temp:'А лучше стало только на время.', worse:'А самочувствие стало даже хуже.' }[a.q12];
+    if (feel) k.push(feel);
+    stuck = ['flat','up_down'].includes(a.q13) || ['same','temp','worse'].includes(a.q12);
+    if (stuck) k.push('\n\n**Значит, дело не просто в том, чтобы пить железо.** Важно понять, почему оно не поднимается.');
+  }
+  if (a.q10==='yes') {
+    const low = ['lt10','10_20','20_30'].includes(a.q2);
+    k.push('\n\nУ тебя обильные месячные, значит, ты **постоянно теряешь железо с кровью**. ' +
+      (low ? '**Ты в группе риска**, и тебе важно держать ферритин как минимум выше 30.' : 'Важно следить, чтобы ферритин держался как минимум выше 30.'));
+  }
+  return k.join(' ').replace(/ ?\n\n ?/g, '\n\n');
+}
+
+function resultText(a){
+  const parts = [];
+  const sym = symptomsText(a);
+  if (sym) parts.push(['Что тебя беспокоит', sym]);
+  else parts.push(['С чем ты пришла', 'Явных симптомов из списка ты не отметила, и это хорошо. Но железо может уходить незаметно, поэтому важно посмотреть на анализы: они покажут, как на самом деле обстоят дела.']);
+  const hints = hintsText(a);
+  if (hints) parts.push(['О чём это может говорить', hints]);
+  parts.push(['Что уже известно', knownText(a)]);
+  const why = a.q11==='yes' ? 'почему ферритин не растёт даже после препаратов' : 'почему так происходит и что именно съедает твоё железо';
+  parts.push(['С чего начать', `Я собрала для тебя **список анализов**, с которого можно начать. По нему мы сможем **найти причину твоего низкого железа**: понять, ${why}, как быстро это скорректировать и **куда ещё посмотреть, помимо железа**, чтобы тебе наконец стало лучше.\n\nВ Telegram я пришлю этот список и **бесплатную методичку**.\n\nА если хочешь, **я лично разберу твои анализы и помогу составить план.**`]);
+  return parts;
+}
+
+function tgLink(razbor){ return `https://t.me/${CONFIG.bot}?start=${razbor ? CONFIG.razborStart : CONFIG.startPrefix + (S.branch || 'skip')}`; }
+
+// жирный в тексте не показываем: выделяем только заголовки
+const md = t => t.split(/\n\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x).replace(/\*\*(.+?)\*\*/g,'$1')}</p>`).join('');
+
+// индекс нагрузки симптомов 0–100 (оценка по ответам, не диагноз)
+function ironIndex(a){
+  let v = Math.min(symptoms(a).length * 6, 48);
+  v += {gt3m:12, '1_3m':8, lt1m:3}[a.q8] || 0;
+  v += {lt10:25, '10_20':20, '20_30':12, '30_50':4}[a.q2] ?? (['both','ferritin'].includes(a.q1) ? 6 : 8);
+  if (a.q10==='yes') v += 8;
+  if (['flat','up_down'].includes(a.q13) || ['same','temp','worse'].includes(a.q12)) v += 10;
+  return Math.max(12, Math.min(97, Math.round(v)));
+}
+const zoneOf = v => v < 35 ? ['низкая','low'] : v < 65 ? ['умеренная','mid'] : ['высокая','high'];
+
+function gaugeSVG(v){
+  const ang = Math.PI * (1 - v/100), cx=120, cy=118, r=92;
+  const pt = (t,rr=r) => [cx + rr*Math.cos(Math.PI*(1-t)), cy - rr*Math.sin(Math.PI*(1-t))];
+  const arc = (t1,t2,cls) => { const [x1,y1]=pt(t1), [x2,y2]=pt(t2); return `<path class="${cls}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`; };
+  const [nx,ny] = [cx + 62*Math.cos(ang), cy - 62*Math.sin(ang)];
+  return `<svg viewBox="0 0 240 140" class="gauge" aria-hidden="true">${arc(0,.345,'g-low')}${arc(.355,.645,'g-mid')}${arc(.655,1,'g-high')}
+    <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" class="needle"/><circle cx="${cx}" cy="${cy}" r="7" class="hub"/></svg>`;
+}
+
+// точки на фигуре (координаты в пикселях картинки img/body.jpg, 1024×1536); side — с какой стороны подпись
+const ZONES = [
+  { id:'head',   label:['Концентрация','и память'], x:512, y:135, side:'r', ly:120, ids:['focus','memory','dizzy'] },
+  { id:'sleep',  label:['Сон'],               x:468, y:200, side:'l', ly:170, ids:['hard_wake','insomnia','night_wake'] },
+  { id:'hair',   label:['Волосы'],            x:392, y:340, side:'l', ly:340, ids:['hair','split'] },
+  { id:'heart',  label:['Сердце,','дыхание'], x:566, y:440, side:'r', ly:430, ids:['heart','breath'] },
+  { id:'energy', label:['Энергия','и силы'],   x:452, y:1060, side:'l', ly:1060, ids:['tired_fast','no_evening','sleepy_lunch','sport','chores','workday','wake_tired'] },
+  { id:'skin',   label:['Кожа','и ногти'],    x:724, y:830, side:'r', ly:900, ids:['nails','cheilitis','circles','dry_skin','wrinkles','pigment','bruises'] },
+];
+function bodySVG(a){
+  const s = symptoms(a).map(o=>o.id);
+  const on = ZONES.filter(z=>z.ids.some(id=>s.includes(id)));
+  const img = '../img/body.jpg';
+  const svg = `<svg viewBox="-90 0 1204 1536" class="body" role="img" aria-label="Карта симптомов">
+    <image href="${img}" x="0" y="0" width="1024" height="1536"/>
+    ${ZONES.map(z=>{
+      const lit = on.includes(z);
+      if (!lit) return `<circle cx="${z.x}" cy="${z.y}" r="14" class="zone"/>`;
+      const lx = z.side==='l' ? 250 : 764, tx = z.side==='l' ? 236 : 776, anchor = z.side==='l' ? 'end' : 'start';
+      return `<line x1="${z.x}" y1="${z.y}" x2="${lx}" y2="${z.ly}" class="lead"/>
+        <circle cx="${z.x}" cy="${z.y}" r="30" class="zone lit"/><circle cx="${z.x}" cy="${z.y}" r="30" class="pulse"/>
+        <text x="${tx}" y="${z.ly + 6 - (z.label.length-1)*30}" text-anchor="${anchor}" class="zl">${z.label.map((t,i)=>`<tspan x="${tx}" dy="${i?60:0}">${t}</tspan>`).join('')}</text>`;
+    }).join('')}</svg>`;
+  return { svg, count: on.length };
+}
+
+function chartSVG(a){
+  const wk = {asap:4, month:4, event:6, nohurry:8}[a.qwhen] || 6;
+  // шкала самочувствия 0–100; старт посередине, чтобы было видно и рост, и падение
+  const W=320, H=260, top=24, bot=H-30, X = w => 40 + w/8*(W-58), Y = v => bot - v/100*(bot-top);
+  const plan = [[0,42],[1,46],[2,56],[3,67],[4,76],[5,83],[6,88],[7,91],[8,93]];
+  const down = [[0,42],[1,39],[2,35],[3,30],[4,25],[5,20],[6,15],[7,11],[8,7]];
+  const line = pts => pts.map(([w,v],i)=>`${i?'L':'M'}${X(w).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
+  const area = line(plan) + ` L${X(8)} ${Y(42)} L${X(0)} ${Y(42)} Z`;
+  const areaD = line(down) + ` L${X(8)} ${Y(42)} L${X(0)} ${Y(42)} Z`;
+  const goal = plan.find(([w])=>w===wk) || plan[plan.length-1];
+  const when = qById('qwhen').options.find(o=>o.id===a.qwhen);
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" aria-hidden="true">
+    ${[0,2,4,6,8].map(w=>`<line x1="${X(w)}" y1="${Y(0)}" x2="${X(w)}" y2="${Y(100)}" class="grid"/><text x="${X(w)}" y="${H-8}" class="ax">${w?w+' нед':'сейчас'}</text>`).join('')}
+    <text x="12" y="${Y(92)}" class="ax-y">лучше</text><text x="12" y="${Y(4)}" class="ax-y">хуже</text>
+    <path d="${area}" class="c-area"/><path d="${areaD}" class="c-area-d"/>
+    <path d="${line(down)}" class="c-flat"/><path d="${line(plan)}" class="c-plan"/>
+    <circle cx="${X(0)}" cy="${Y(42)}" r="7" class="c-now"/>
+    <circle cx="${X(goal[0])}" cy="${Y(goal[1])}" r="9" class="c-goal"/>
+    <text x="${X(goal[0])-12}" y="${Y(goal[1])-12}" text-anchor="end" class="c-lab halo">${esc(a.qwhen==='asap' ? 'через 4 недели' : (when ? when.ph : 'цель'))}</text>
+    <text x="${X(6.7)}" y="${Y(90)+28}" text-anchor="middle" class="c-lab halo">с моим планом</text>
+    <text x="${X(2.4)}" y="${Y(25)+26}" text-anchor="middle" class="c-lab-bad halo">если ничего не делать</text>
+    <circle cx="${X(8)}" cy="${Y(7)}" r="7" class="c-bad"/></svg>`;
+}
+
+
+// короткие факты вместо сплошного текста: симптомы списком, анализы табличкой
+function factsHTML(a){
+  const s = symptoms(a), mainId = mainComplaint(a);
+  const ordered = [...s.filter(o=>o.id===mainId), ...s.filter(o=>o.id!==mainId)];
+  const dur = {lt1m:'меньше месяца', '1_3m':'1–3 месяца', gt3m:'больше 3 месяцев'}[a.q8];
+  const imp = (a.q8b||[]).filter(x=>x!=='nothing').map(id=>qById('q8b').options.find(o=>o.id===id).ph);
+  let h = '';
+  if (ordered.length) {
+    h += `<h3>Что тебя беспокоит</h3><div class="syms">${ordered.map(o=>`<span class="sym ${o.id===mainId?'main':''}">${esc(cap(o.label))}</span>`).join('')}</div>`;
+    const meta = [];
+    if (dur) meta.push(['Длится', dur]);
+    if (imp.length) meta.push(['Отражается', join(imp)]);
+    if (meta.length) h += `<dl class="facts">${meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  }
+  const rows = [];
+  const tests = {both:'Общий анализ крови и ферритин', ferritin:'Ферритин', cbc:'Общий анализ крови'}[a.q1];
+  const when = {this_month:'в этом месяце', '1_3m':'1–3 месяца назад', '3_6m':'3–6 месяцев назад', gt6m:'больше полугода назад'}[a.q3];
+  rows.push(['Анализы', tests ? tests + (when ? ', ' + when : '') : 'Пока не сдавала', '']);
+  const fer = {lt10:'меньше 10', '10_20':'10–20', '20_30':'20–30', '30_50':'30–50', '50plus':'50 и выше'}[a.q2];
+  if (fer) rows.push(['Ферритин', fer, a.q2==='lt10' ? '!Ферритин ниже 10 — это состояние перед анемией. Ты в одном шаге от анемии и гипоксии' : ['10_20','20_30'].includes(a.q2) ? '!Ферритин ниже 30 — это уже железодефицит' : '']);
+  if (a.q11==='yes') {
+    const types = (a.q11b||[]).filter(x=>x!=='nothing').map(id=>qById('q11b').options.find(o=>o.id===id).ph);
+    const dyn = {up:'показатели выросли', flat:'показатели почти не изменились', up_down:'выросли и снова упали', forgot:'результат не помнишь', not_retested:'не пересдавала'}[a.q13];
+    rows.push(['Принимала железо', (types.length ? cap(join(types)) : 'Да'), dyn || '']);
+    const feel = {better:'стало лучше', same:'почти не изменилось', temp:'лучше только на время', worse:'стало хуже'}[a.q12];
+    if (feel) rows.push(['Самочувствие', cap(feel), '']);
+  }
+  if (a.q10==='yes') rows.push(['Месячные', 'Обильные', '!Ты находишься в группе риска: тебе важно держать ферритин выше 30']);
+  h += `<h3>Твои показатели</h3><dl class="facts tbl">${rows.map(([k,v,n])=>`<div><dt>${k}</dt><dd>${esc(v)}${n?(n[0]==='!'?`<em>${esc(n.slice(1))}</em>`:`<small>${esc(n)}</small>`):''}</dd></div>`).join('')}</dl>`;
+  return h;
+}
+
+
+// экран-«зеркало»: подстраивается под то, что человек уже отметил
+const MIRROR = {
+  energy: 'Тебе говорят «просто устала», «отдохни», «все так живут»? Но если сил нет даже после выходных, дело не в характере и не в лени. Так часто проявляется нехватка железа: клеткам не хватает кислорода, чтобы давать тебе энергию.',
+  sleep:  'Спишь всю ночь, а просыпаешься разбитой? Это не потому, что ты «сова», и не возраст. Когда железа мало, организм не успевает восстановиться за ночь, и каждое утро даётся с трудом.',
+  hair:   'Волосы остаются на расчёске, а шампуни и маски не помогают? Дело часто не в уходе. Волосы — первое, на чём организм экономит, когда ему не хватает железа и белка.',
+  head:   'Забываешь, зачем зашла в комнату, и сложно сосредоточиться? Это не рассеянность и не «просто стресс». Мозгу нужен кислород, а переносит его как раз железо.',
+  heart:  'Сердце колотится после пары лестничных пролётов? Это не «плохая форма». Когда железа мало, сердцу приходится работать сильнее, чтобы доставить кислород.',
+  skin:   'Кожа сухая, ногти ломаются, заеды не проходят? Кремы тут не помогут: это часто сигнал изнутри о нехватке железа и витаминов.',
+};
+function mirrorText(a){
+  const s = symptoms(a);
+  const order = ['energy','hair','sleep','head','heart','skin'];
+  const count = z => s.filter(o=>(ZONES.find(x=>x.id===z)||{ids:[]}).ids.includes(o.id)).length;
+  const top = order.filter(z=>count(z)>0).sort((x,y)=>count(y)-count(x) || order.indexOf(x)-order.indexOf(y))[0] || 'energy';
+  const parts = [MIRROR[top]];
+  const fer = {lt10:'меньше 10', '10_20':'от 10 до 20', '20_30':'от 20 до 30'}[a.q2];
+  if (fer) parts.push(`А твой ферритин ${fer} — это уже железодефицит. Так что твоё самочувствие не случайно.`);
+  else if (['none','dontknow'].includes(a.q1)) parts.push('Анализы ты ещё не сдавала или не помнишь результаты. Значит, самое время узнать, что происходит на самом деле.');
+  parts.push('Не переживай: это поправимо, когда находишь причину. Давай разберёмся дальше.');
+  return parts.join('\n\n');
+}
+
+function renderResult(){
+  $back.hidden = false; $bar.style.width = '100%';
+  const a = S.answers, v = ironIndex(a), [zone, zcls] = zoneOf(v), body = bodySVG(a), parts = resultText(a);
+  const dream = qById('q0').options.find(o=>o.id===a.q0);
+  const s = symptoms(a), main = s.find(o=>o.id===mainComplaint(a));
+  const stuck = ['flat','up_down'].includes(a.q13) || ['same','temp','worse'].includes(a.q12);
+  const whenTxt = {asap:'как можно скорее', month:'через месяц', event:'к важному событию', nohurry:'в своём темпе'}[a.qwhen] || 'со временем';
+  const ZW = {hair:'выпадение волос', sleep:'проблемы со сном', energy:'усталость', head:'туман в голове', heart:'сердцебиение и одышка', skin:'проблемы с кожей и ногтями'};
+  const zoneIdOf = id => (ZONES.find(z=>z.ids.includes(id))||{}).id;
+  const worseList = [...new Set([main, ...s].filter(Boolean).map(o=>zoneIdOf(o.id)).filter(Boolean))].slice(0,2).map(z=>ZW[z]);
+  const WN = {
+    hair:'Волосы будут выпадать сильнее, а восстанавливаться дольше.',
+    sleep:'Сон станет ещё хуже, и просыпаться по утрам будет всё сложнее.',
+    energy:'Сил будет ещё меньше: сначала их не будет хватать к вечеру, а потом уже с утра.',
+    head:'Сосредоточиться и запомнить будет всё сложнее.',
+    heart:'Одышка и сердцебиение начнут появляться при всё меньшей нагрузке.',
+    skin:'Кожа и ногти будут становиться суше и ломче.' };
+  const worseNext = [...new Set([main, ...s].filter(Boolean).map(o=>zoneIdOf(o.id)).filter(Boolean))].slice(0,2).map(z=>WN[z]);
+  const ferTxt = {lt10:'меньше 10', '10_20':'от 10 до 20', '20_30':'от 20 до 30'}[a.q2];
+  const ferLine = ferTxt ? `Твой ферритин ${ferTxt}. Ниже 30 это уже железодефицит.` : '';
+  const tried = a.q11==='yes' && !['up'].includes(a.q13) && a.q12!=='better';
+  const locked = [
+    ['Как определить причину твоего дефицита железа', 'У каждого причина своя, поэтому таблетки помогают не всем'],
+    [stuck ? 'Почему ферритин не растёт после препаратов' : 'Что съедает твоё железо', 'Разбор твоей ситуации: дополнительные дефициты, работа ЖКТ'],
+    ['Твой список анализов', 'Что сдать в первую очередь и как отследить результат'],
+    ['Полная расшифровка анализов', 'Как читать каждую цифру'],
+    ['План восстановления железа', 'Шаг за шагом: как быстро поменять ситуацию'],
+  ];
+  $app.innerHTML = `<div class="card res">
+    <p class="eyebrow">Твой персональный разбор</p>
+    <h1>Вот что показали твои ответы</h1>
+    <div class="panel"><h3>Индекс симптомов железодефицита</h3>
+      <div class="gwrap">${gaugeSVG(v)}<div class="gnum ${zcls}"><b>${v}</b><span>из 100</span></div></div>
+      <p class="gzone ${zcls}">Нагрузка симптомов: <span>${zone}</span></p>
+      <p class="small2">Оценка по твоим ответам: симптомы, их длительность, ферритин, история приёма железа. Это не диагноз.</p></div>
+    ${body.count ? `<div class="panel"><h3>Твоя карта симптомов</h3><p class="small2 lead-in">Вот где твой организм уже подаёт сигналы. Отмечено по твоим ответам.</p>${body.svg}</div>` : ''}
+    ${factsHTML(a)}
+    <div class="panel"><h3>Как может измениться твоё самочувствие</h3>${chartSVG(a)}
+      <div class="legend">
+        <div><i class="lp"></i><span><b>С моим планом:</b> ${a.qwhen==='asap' || !a.qwhen ? 'уже через 4–6 недель ты начнёшь чувствовать себя лучше' : esc(whenTxt) + ' ' + (dream ? esc(dream.ph) : 'почувствовать себя лучше')}.</span></div>
+        <div><i class="lf"></i><span><b>Если ничего не делать:</b> на прежнем уровне ты не останешься. С каждым месяцем запасы железа уходят, и становится хуже.
+          ${worseNext.length ? `<ul class="worse">${worseNext.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>` : ''}</span></div>
+      </div>
+      ${tried ? `<p class="need">Ты уже пробовала принимать железо, и это не решило проблему. Значит, тебе нужен не очередной препарат, а <b>персональный план</b>.</p>` : ""}
+      <p class="now">Поэтому действовать нужно сейчас.</p></div>
+    <h3>Твой план уже готов</h3>
+    <div class="locks">${locked.map(([t,sub])=>`<div class="lock"><div class="lock-h"><span class="lock-i" aria-hidden="true">🔒</span><div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div><div class="blur"><i></i><i></i><i></i></div></div>`).join('')}
+      </div>
+    <div class="ready"><span aria-hidden="true">🎁</span><div><b>Твой персональный план готов</b><p>Выбери, как ты хочешь его забрать</p></div></div>
+    <h3 class="offer-h">Как ты хочешь забрать свой план?</h3>
+    <div class="offers">
+      <div class="offer hot">
+        <span class="badge">Специальная цена после теста</span>
+        <p class="o-kind">Самостоятельно</p>
+        <b class="o-name">Интенсив «Дефицит железа» в записи</b>
+        <ul>
+          <li>Как определить причину твоего дефицита железа</li>
+          <li>${stuck ? 'Почему ферритин не растёт после препаратов' : 'Что съедает твоё железо'}</li>
+          <li>Какие анализы сдать и полная расшифровка</li>
+          <li>План восстановления железа: все мои схемы</li>
+          <li>2 урока, смотришь когда удобно, доступ навсегда</li>
+        </ul>
+        <p class="price"><s>${CONFIG.intensiveOld}</s> <b>${CONFIG.intensivePrice}</b></p>
+        <div class="timer"><span>До изменения цены</span><b id="tmr">60:00</b></div>
+        <a class="btn" href="${CONFIG.intensiveUrl}" target="_blank" rel="noopener" id="buyInt">Забрать интенсив за ${CONFIG.intensivePrice}</a>
+      </div>
+      <div class="offer">
+        <p class="o-kind">Вместе со мной</p>
+        <b class="o-name">Личная консультация с Анастасией</b>
+        <ul>
+          <li>60 минут в Zoom</li>
+          <li>До встречи изучаю твои анализы и историю</li>
+          <li>Нахожу причину именно твоего дефицита</li>
+          <li>Персональный список анализов и план действий</li>
+        </ul>
+        <p class="price"><b>${CONFIG.consultPrice}</b></p>
+        <p class="o-note">Осталось ${CONFIG.consultSeats} мест: график плотный</p>
+        <a class="btn gold" href="${CONFIG.consultUrl}" target="_blank" rel="noopener" id="buyCons">Записаться на консультацию</a>
+      </div>
+    </div>
+    <p class="proof">В среднем мои клиентки поднимают ферритин на&nbsp;20–50&nbsp;единиц за&nbsp;один месяц. Быстрый результат ты увидишь сама.</p>
+    <button class="btn ghost" id="restart">Пройти заново</button></div>`;
+  document.getElementById('buyInt').onclick = () => send('click_buy_intensive');
+  if (!S.offerAt) { S.offerAt = Date.now(); save(); }
+  const tmr = document.getElementById('tmr'), end = S.offerAt + CONFIG.offerMinutes*60000;
+  clearInterval(window._tmr);
+  const tick = () => { const left = Math.max(0, end - Date.now()), m = Math.floor(left/60000), sec = Math.floor(left/1000)%60;
+    tmr.textContent = String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+    if (!left) { tmr.parentNode.classList.add('over'); tmr.previousElementSibling.textContent = 'Спеццена заканчивается, успей забрать'; clearInterval(window._tmr); } };
+  tick(); window._tmr = setInterval(tick, 1000);
+  document.getElementById('buyCons').onclick = () => send('click_buy_consult');
+  document.getElementById('restart').onclick = () => { clearInterval(window._tmr); S = fresh(); save(); render(); };
+}
+
+function renderSkipped(){
+  $back.hidden = false; $bar.style.width = '100%';
+  $app.innerHTML = `<div class="card">${pic('result')}<h1>Методичка ждёт тебя</h1>
+    <p>Нажми на кнопку: в Telegram я пришлю бесплатную методичку и список анализов.</p>
+    <a class="btn" href="https://t.me/${CONFIG.bot}?start=${CONFIG.startPrefix}skip">Забрать методичку в Telegram</a>
+    <button class="btn ghost" id="totest">Всё-таки пройти тест</button></div>`;
+  document.getElementById('totest').onclick = () => { S.stage='welcome'; save(); render(); };
+}
+
+/* ---------- отправка на сервер (только после согласия) ---------- */
+function send(event){
+  if (!CONFIG.endpoint || !S.consent) return;
+  const body = JSON.stringify({ event, version: CONFIG.version, id: S.id, uid: S.uid || null, src: S.src, utm: S.utm || {}, consentAt: S.consentAt,
+    branch: S.branch || null, main: mainComplaint(S.answers), answers: S.answers, finished: S.finished || null, at: new Date().toISOString() });
+  try { navigator.sendBeacon ? navigator.sendBeacon(CONFIG.endpoint, new Blob([body], {type:'text/plain'}))
+                             : fetch(CONFIG.endpoint, {method:'POST', body, keepalive:true}); } catch(e){}
+}
+
+render();
+</script>
+</body>
+</html>
