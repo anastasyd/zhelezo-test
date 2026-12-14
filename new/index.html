@@ -265,8 +265,7 @@ const Q = [
     {id:'pigment', label:'Есть пигментация', group:'looks', ph:'пигментацию', noun:'пигментация'},
     {id:'bruises', label:'Легко появляются синяки, даже от лёгкого касания', group:'looks', ph:'синяки даже от лёгкого касания', noun:'синяки от лёгкого касания'},
     {id:'nothing', label:'Ничего из списка', none:true} ]},
-  { id:'i1', type:'info', title:'Узнаёшь себя?', show:a=>symptoms(a).length>0,
-    text:'Ты не ленивая и не «просто устала».\n\nКогда железа не хватает, **клеткам не хватает кислорода**. Отсюда и усталость с утра, и волосы на расчёске, и туман в голове.\n\nХорошая новость: **это поправимо**, когда находишь причину. Давай разберёмся дальше.' },
+  { id:'i1', type:'info', title:'Знакомо?', show:a=>symptoms(a).length>0, text:a=>mirrorText(a) },
   { id:'q7', type:'single', title:'Что из этого беспокоит тебя больше всего?', dynamic:true,
     show:a=>symptoms(a).length>1 },
   { id:'q8', type:'single', title:'Как давно тебя это беспокоит?',
@@ -399,7 +398,7 @@ function renderQuestion(){
   const cur = S.answers[q.id];
   let body = '';
   if (q.type==='info') {
-    $app.innerHTML = `<div class="card info">${pic(q.id)}<h2>${esc(q.title)}</h2>${md(q.text)}<button class="btn" id="next">${q.button||'Дальше'}</button></div>`;
+    $app.innerHTML = `<div class="card info">${pic(q.id)}<h2>${esc(q.title)}</h2>${md(typeof q.text==='function' ? q.text(S.answers) : q.text)}<button class="btn" id="next">${q.button||'Дальше'}</button></div>`;
     document.getElementById('next').onclick = advance;
     return;
   }
@@ -678,6 +677,29 @@ function factsHTML(a){
   if (a.q10==='yes') rows.push(['Месячные', 'Обильные', 'группа риска: держать ферритин выше 30']);
   h += `<h3>Твои показатели</h3><dl class="facts tbl">${rows.map(([k,v,n])=>`<div><dt>${k}</dt><dd>${esc(v)}${n?(n[0]==='!'?`<em>${esc(n.slice(1))}</em>`:`<small>${esc(n)}</small>`):''}</dd></div>`).join('')}</dl>`;
   return h;
+}
+
+
+// экран-«зеркало»: подстраивается под то, что человек уже отметил
+const MIRROR = {
+  energy: 'Тебе говорят «просто устала», «отдохни», «все так живут»? Но если сил нет даже после выходных, дело не в характере и не в лени. Так часто проявляется нехватка железа: клеткам не хватает кислорода, чтобы давать тебе энергию.',
+  sleep:  'Спишь всю ночь, а просыпаешься разбитой? Это не потому, что ты «сова», и не возраст. Когда железа мало, организм не успевает восстановиться за ночь, и каждое утро даётся с трудом.',
+  hair:   'Волосы остаются на расчёске, а шампуни и маски не помогают? Дело часто не в уходе. Волосы — первое, на чём организм экономит, когда ему не хватает железа и белка.',
+  head:   'Забываешь, зачем зашла в комнату, и сложно сосредоточиться? Это не рассеянность и не «просто стресс». Мозгу нужен кислород, а переносит его как раз железо.',
+  heart:  'Сердце колотится после пары лестничных пролётов? Это не «плохая форма». Когда железа мало, сердцу приходится работать сильнее, чтобы доставить кислород.',
+  skin:   'Кожа сухая, ногти ломаются, заеды не проходят? Кремы тут не помогут: это часто сигнал изнутри о нехватке железа и витаминов.',
+};
+function mirrorText(a){
+  const s = symptoms(a);
+  const order = ['energy','hair','sleep','head','heart','skin'];
+  const count = z => s.filter(o=>(ZONES.find(x=>x.id===z)||{ids:[]}).ids.includes(o.id)).length;
+  const top = order.filter(z=>count(z)>0).sort((x,y)=>count(y)-count(x) || order.indexOf(x)-order.indexOf(y))[0] || 'energy';
+  const parts = [MIRROR[top]];
+  const fer = {lt10:'меньше 10', '10_20':'от 10 до 20', '20_30':'от 20 до 30'}[a.q2];
+  if (fer) parts.push(`А твой ферритин ${fer} — это уже железодефицит. Так что твоё самочувствие не случайно.`);
+  else if (['none','dontknow'].includes(a.q1)) parts.push('Анализы ты ещё не сдавала или не помнишь результаты. Значит, самое время узнать, что происходит на самом деле.');
+  parts.push('Не переживай: это поправимо, когда находишь причину. Давай разберёмся дальше.');
+  return parts.join('\n\n');
 }
 
 function renderResult(){
