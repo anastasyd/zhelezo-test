@@ -285,7 +285,6 @@ const Q = [
   { id:'qwhen', type:'single', title:'К какому моменту хочешь почувствовать себя лучше?', options:[
     {id:'asap', label:'Как можно скорее', ph:'как можно скорее'},
     {id:'month', label:'Через месяц', ph:'через месяц'},
-    {id:'summer', label:'К лету', ph:'к лету'},
     {id:'event', label:'К отпуску или важному событию', ph:'к важному событию'},
     {id:'nohurry', label:'Не тороплюсь, главное — результат', ph:'в своём темпе'} ]},
   { id:'q9', type:'text', title:'Что ещё тебя беспокоит или что ты хочешь добавить своими словами?',
@@ -623,7 +622,7 @@ function bodySVG(a){
 }
 
 function chartSVG(a){
-  const wk = {asap:4, month:4, summer:8, event:6, nohurry:8}[a.qwhen] || 6;
+  const wk = {asap:4, month:4, event:6, nohurry:8}[a.qwhen] || 6;
   // шкала самочувствия 0–100; старт посередине, чтобы было видно и рост, и падение
   const W=320, H=260, top=24, bot=H-30, X = w => 40 + w/8*(W-58), Y = v => bot - v/100*(bot-top);
   const plan = [[0,42],[1,46],[2,56],[3,67],[4,76],[5,83],[6,88],[7,91],[8,93]];
@@ -708,7 +707,7 @@ function renderResult(){
   const dream = qById('q0').options.find(o=>o.id===a.q0);
   const s = symptoms(a), main = s.find(o=>o.id===mainComplaint(a));
   const stuck = ['flat','up_down'].includes(a.q13) || ['same','temp','worse'].includes(a.q12);
-  const whenTxt = {asap:'как можно скорее', month:'через месяц', summer:'к лету', event:'к важному событию', nohurry:'в своём темпе'}[a.qwhen] || 'со временем';
+  const whenTxt = {asap:'как можно скорее', month:'через месяц', event:'к важному событию', nohurry:'в своём темпе'}[a.qwhen] || 'со временем';
   const ZW = {hair:'выпадение волос', sleep:'проблемы со сном', energy:'усталость', head:'туман в голове', heart:'сердцебиение и одышка', skin:'проблемы с кожей и ногтями'};
   const zoneIdOf = id => (ZONES.find(z=>z.ids.includes(id))||{}).id;
   const worseList = [...new Set([main, ...s].filter(Boolean).map(o=>zoneIdOf(o.id)).filter(Boolean))].slice(0,2).map(z=>ZW[z]);
