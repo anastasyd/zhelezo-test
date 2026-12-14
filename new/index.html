@@ -673,7 +673,7 @@ function factsHTML(a){
     const feel = {better:'стало лучше', same:'почти не изменилось', temp:'лучше только на время', worse:'стало хуже'}[a.q12];
     if (feel) rows.push(['Самочувствие', cap(feel), '']);
   }
-  if (a.q10==='yes') rows.push(['Месячные', 'Обильные', 'группа риска: держать ферритин выше 30']);
+  if (a.q10==='yes') rows.push(['Месячные', 'Обильные', '!Ты находишься в группе риска: тебе важно держать ферритин выше 30']);
   h += `<h3>Твои показатели</h3><dl class="facts tbl">${rows.map(([k,v,n])=>`<div><dt>${k}</dt><dd>${esc(v)}${n?(n[0]==='!'?`<em>${esc(n.slice(1))}</em>`:`<small>${esc(n)}</small>`):''}</dd></div>`).join('')}</dl>`;
   return h;
 }
